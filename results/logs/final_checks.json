@@ -1,0 +1,23 @@
+{
+  "code_commit_tested": "f80908c29cbcf2deee3a18ef810bd0acbaf87840",
+  "public_repo_opened_in_chrome_incognito": true,
+  "fresh_clone_from_github_passed": true,
+  "fresh_clone_on_second_physical_machine": false,
+  "fresh_clone_had_images": false,
+  "fresh_clone_had_detection_caches": false,
+  "tables_identical": [
+    "test_headline.csv",
+    "test_paired.csv",
+    "test_difficulty.csv",
+    "ablation.csv"
+  ],
+  "core_tests_passed": 14,
+  "report_pages_including_references": 6,
+  "presentation_slides": 10,
+  "minimum_visible_font_points": 24,
+  "presentation_reopened_in_powerpoint": true,
+  "pptx_integrity_findings": 0,
+  "pptx_layout_findings": 0,
+  "author_signatures": "pending",
+  "final_form_upload": "not performed; actual final ZIP form not identified"
+}
