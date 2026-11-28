@@ -1,4 +1,4 @@
-# Results — split `test`
+# Results â€” split `test`
 
 ## Strict accuracy (prompt-clustered 95% CI)
 
@@ -13,12 +13,12 @@
 | sdxl | spatial | 0.230 [0.150, 0.320] | 0.580 | 0.350 | 0.230 | 0.760 | 0.23 |
 | sdxl | **overall** | 0.263 | | | | | |
 
-## Paired comparison  Δ = SDXL − SD-1.5
+## Paired comparison  Î” = SDXL âˆ’ SD-1.5
 
-| Skill | Δ [95% CI] | Wilcoxon p | Holm p | Call |
+| Skill | Î” [95% CI] | Wilcoxon p | Holm p | Call |
 |---|---|---|---|---|
-| counting | 0.115 [0.022, 0.210] | 0.0143 | 0.0143 | SDXL better |
 | colour | 0.150 [0.070, 0.233] | 0.0005 | 0.0011 | SDXL better |
+| counting | 0.115 [0.022, 0.210] | 0.0143 | 0.0143 | SDXL better |
 | spatial | 0.160 [0.085, 0.240] | 0.0002 | 0.0005 | SDXL better |
 
 ## Pre-declared hypotheses
@@ -27,4 +27,4 @@
 - **H2** SDXL's counting gain is smaller than its gain on either other skill: **inconclusive**
 - **H3** Counting accuracy is non-increasing in N for both models: **inconclusive**
 - **H4** Atypical-colour twins score below typical twins within prior-conflict pairs: **inconclusive**
-- **H5** Verifier kappa >= 0.60 on every skill, colour binding lowest: **pending human validation (python -m compbench.human analyse)**
+- **H5** Verifier kappa >= 0.60 on every skill, colour binding lowest: **not supported**

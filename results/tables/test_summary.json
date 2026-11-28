@@ -241,7 +241,14 @@
       "statement": "Atypical-colour twins score below typical twins within prior-conflict pairs"
     },
     "H5": {
-      "call": "pending human validation (python -m compbench.human analyse)",
+      "call": "not supported",
+      "reference": {
+        "annotators_A": [
+          "claude-ai"
+        ],
+        "annotators_B": [],
+        "mode": "single annotator"
+      },
       "statement": "Verifier kappa >= 0.60 on every skill, colour binding lowest"
     }
   },

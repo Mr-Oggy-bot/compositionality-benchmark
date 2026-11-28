@@ -1,0 +1,51 @@
+{
+  "dev/sd15": {
+    "n_images": 120,
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sum_generation_seconds": 1581.98,
+    "gpus": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ]
+  },
+  "dev/sdxl": {
+    "n_images": 120,
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sum_generation_seconds": 30191.22,
+    "gpus": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ]
+  },
+  "test/sd15": {
+    "n_images": 1200,
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sum_generation_seconds": 12145.71,
+    "gpus": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU"
+    ]
+  },
+  "test/sdxl": {
+    "n_images": 300,
+    "seeds": [
+      1
+    ],
+    "sum_generation_seconds": 18457.31,
+    "gpus": [
+      "Tesla T4"
+    ]
+  }
+}

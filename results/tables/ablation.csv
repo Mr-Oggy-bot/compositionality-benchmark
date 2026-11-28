@@ -1,0 +1,4 @@
+arm,split,n_images,kappa
+start_hsv,dev,80,0.6114790286975719
+tuned_hsv,dev,80,0.6388261851015801
+tuned_clip,dev,80,0.6674364896073902

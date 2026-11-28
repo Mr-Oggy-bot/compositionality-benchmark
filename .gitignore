@@ -33,6 +33,9 @@ kaggle.json
 /detection-caches.zip
 /logs.zip
 /SHA256SUMS.txt
+/.submission-work/
+/submission/
+/UCS532_P41_1024030973_1024030966.zip
 
 # LaTeX build products (keep sources and the Overleaf upload bundle)
 /report/*.aux

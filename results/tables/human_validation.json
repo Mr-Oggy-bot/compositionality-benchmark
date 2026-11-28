@@ -487,7 +487,7 @@
   },
   "reference_source": {
     "annotators_A": [
-      "automated-vlm"
+      "claude-ai"
     ],
     "annotators_B": [],
     "mode": "single annotator"

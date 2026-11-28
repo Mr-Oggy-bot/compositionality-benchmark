@@ -9,13 +9,10 @@
 % Results are NOT written by hand: tables and figures are pulled from ../results/ as produced
 % by `bash run_all.sh`. Every \RESULT{...} marks a sentence to finish once those exist.
 
-\IfFileExists{cvpr.sty}{%
-  \documentclass[10pt,twocolumn,letterpaper]{article}
-  \usepackage[review]{cvpr}
-}{%
-  \documentclass[10pt,twocolumn,letterpaper]{article}
-  \usepackage[margin=0.75in,columnsep=0.3125in]{geometry}
-}
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\def\confName{UCS532}
+\def\confYear{2026}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{times}
@@ -38,8 +35,8 @@
   {\textcolor{red}{\texttt{#1} not generated yet (run \texttt{python -m compbench.score})}}}}
 
 \title{Does the Image Do What the Prompt Says?\\
-A Verifier-Validated Compositionality Benchmark for SD-1.5 and SDXL}
-\author{\RESULT{author names, roll numbers}\\ Thapar Institute of Engineering and Technology}
+A Compositionality Benchmark for SD-1.5 and SDXL}
+\author{Shrey Singh (1024030973) \quad Manan Gangawal (1024030966)\\Thapar Institute of Engineering and Technology\\UCS532 Open Challenge, Problem P41}
 
 \begin{document}
 \maketitle
@@ -56,13 +53,13 @@ with a written reason. Unlike prior detector-based benchmarks, we treat the veri
 measurement instrument: its thresholds are calibrated on disjoint development prompts, and
 its agreement with an independent reference annotation is reported per skill and per model,
 together with a test of whether grader error could reverse the model ranking. In this run the
-reference labels were produced by an automated vision--language annotator labelling
+reference labels were produced by Claude, an AI vision--language annotator, labelling
 blind from prompt and image, not by humans; the double human annotation planned in the
 proposal remains future work, and all agreement figures must be read with that in mind.
 On 300 test prompts (1,500 images) SDXL beats SD-1.5 on every skill: strict accuracy
-0.33 vs 0.21 for counting ($\Delta=+0.12$), 0.23 vs 0.08 for colour binding ($+0.15$) and
-0.23 vs 0.07 for spatial relations ($+0.16$), all Holm-significant.
-Agreement with the automated reference is $\kappa=0.65$ for counting, 0.46 for colour and 0.29 for
+0.330 vs 0.215 for counting ($\Delta=+0.115$), 0.230 vs 0.080 for colour binding ($+0.150$) and
+0.230 vs 0.070 for spatial relations ($+0.160$), all Holm-significant.
+Agreement with the AI reference is $\kappa=0.654$ for counting, 0.457 for colour and 0.291 for
 spatial relations, so only counting clears the pre-declared 0.60 bar on these images (while
 failing the separate COCO check). After correcting for grader error, SDXL's advantage holds
 for colour binding but cannot be distinguished from zero for counting or spatial relations.
@@ -101,9 +98,8 @@ failures from verifier failures.
 \section{Related Work}
 \paragraph{Compositional T2I benchmarks.} T2I-CompBench~\cite{huang2023t2icompbench,huang2025t2icompbenchpp}
 and GenEval~\cite{ghosh2023geneval} evaluate attribute binding, counting and spatial
-relations; VISOR~\cite{gokhale2022visor} focuses on spatial relations. Their prompts are
-sampled rather than arranged on a balanced, mirrored grid, which makes it hard to attribute a
-failure to a single factor.
+relations; VISOR~\cite{gokhale2022visor} focuses on spatial relations. Our suite uses a balanced, mirrored grid to make individual factors explicit and
+interprets these benchmarks as methodological references rather than interchangeable test sets.
 \paragraph{Automatic graders.} GenEval uses a closed-set Mask2Former and names
 open-vocabulary detectors as future work. VQA-based graders such as TIFA~\cite{hu2023tifa},
 DSG~\cite{cho2024dsg} and VQAScore~\cite{lin2024vqascore} are flexible but can answer from
@@ -160,8 +156,8 @@ white or black by $V$; others by hue bin). An object passes if the requested col
 $\ge0.40$ and largest, fails if $<0.20$, and is uncertain otherwise; the image passes only if
 both objects pass, and the reason records swap or leakage. A CLIP masked-crop reader is built
 as a second arm; the reader with higher development $\kappa$ is frozen.
-On the development labels the CLIP reader reached $\kappa=0.67$ against $0.61$ for HSV
-(start values), so CLIP was frozen.
+On the development labels, tuned CLIP reached $\kappa=0.667$ against $0.639$ for tuned HSV
+($0.611$ for initial HSV); CLIP was frozen. These are development agreement values, not test accuracies.
 
 \paragraph{Spatial relations.} In normalised coordinates (origin top-left),
 \begin{equation}
@@ -179,13 +175,13 @@ instead; and the frozen thresholds shown in Table~\ref{tab:calib}.
 
 \begin{table}[t]
 \centering\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-Skill & $\tau_\text{low}$ & $\tau_\text{high}$ & other & dev $\kappa$ (start $\to$ tuned) \
+Skill & $(\tau_l,\tau_h)$ & Reader/margin & Dev $\kappa$ \\
 \midrule
-Counting & 0.25 & 0.30 & -- & 0.15 $\to$ \textbf{0.34} \
-Colour & 0.20 & 0.50 & CLIP, pass 0.40 / fail 0.25 & 0.61 $\to$ 0.67 \
-Spatial & 0.35 & 0.35 & $c=0.15$ & 0.66 $\to$ 0.77 \
+Counting & (0.25,0.30) & -- & 0.339 \\
+Colour & (0.20,0.50) & CLIP & 0.667 \\
+Spatial & (0.35,0.35) & $c=0.15$ & 0.768 \\
 \bottomrule
 \end{tabular}
 \caption{Frozen verifier configuration (hash \texttt{cf742f1e}) tuned on 240 development
@@ -193,13 +189,11 @@ images labelled by the automated annotator. Counting stays below the pre-declare
 \label{tab:calib}
 \end{table}
 
-\paragraph{Gate~1 outcome.} The real-image check on 60 COCO images reached 0.75 (counting
-0.57, spatial 0.93), below the pre-declared 0.80. Inspection shows a systematic cause:
-GroundingDINO scores the second and later instances of a class far lower than the first
-(e.g.\ 0.68 vs.\ 0.17 for two dogs), so any threshold that rejects hallucinations also drops
-real instances. Following the pre-registered rule, counting is therefore reported as
-\emph{not reliably measurable by this verifier}; its accuracies are shown but not interpreted,
-and the thresholds were not re-tuned.
+\paragraph{Gate~1 outcome.} The 60-image COCO check matched 0.75 of labels
+(counting 0.567, spatial 0.933), below the required 0.80. Later instances often have lower
+detector scores, so thresholds rejecting hallucinations can omit real objects. Counting
+is reported as \emph{not reliably measurable by this verifier}; thresholds were not
+re-tuned after the gate failure.
 
 % ---------------------------------------------------------------------------------------
 \section{Evaluation Protocol}
@@ -209,10 +203,12 @@ prompt, fp16, SDXL refiner off. SD-1.5 uses seeds $\{0,1,2,3\}$ (1,200 images). 
 one seed} (seed~1, 300 images), a deviation from the planned four: on our 8\,GB laptop GPU SDXL
 needs model CPU offload and, with 16\,GB of system RAM, ran at 40--150\,s per image, so the full
 SDXL set did not fit the deadline. SDXL seed~1 was generated on two NVIDIA T4s (Kaggle);
-SD-1.5 on an RTX~4060 Laptop GPU. Each image's log records its GPU, generator device, library
+SD-1.5 on an RTX~4060 Laptop GPU. Selected test generation times sum to
+12,145.71\,s for SD-1.5 and 18,457.31\,s for SDXL; these exclude detection and model
+loading and are GPU-image time sums, not parallel wall-clock runtimes. Each image's log records its GPU, generator device, library
 versions and SHA-256, and Hub revisions are pinned. Seeds make a run reproducible on the same
 hardware, not across GPUs, which is harmless here because seeds are not matched across models.
-78 SDXL seed-0 images made on the laptop before the change are kept aside and used in no table.
+Additional and partial SDXL runs are retained for provenance and used in no reported test table.
 
 \paragraph{Metrics.} For each skill $n=400$ SD-1.5 and $n=100$ SDXL images. Because the prompt
 is the resampling unit, all 100 prompts per skill enter every interval for both models. Strict accuracy (uncertain
@@ -237,12 +233,7 @@ and seed spread versus model gap.
 % ---------------------------------------------------------------------------------------
 \section{Results}
 \label{sec:results}
-\begin{figure}[t]
-\centering\figorplaceholder{fig4_accuracy.png}{\linewidth}
-\caption{Strict accuracy per skill with 95\% cluster-bootstrap CIs; the upper bound
-(pass+uncertain) is marked.}
-\label{fig:acc}
-\end{figure}
+
 
 \begin{table*}[t]
 \centering\small
@@ -251,10 +242,10 @@ and seed spread versus model gap.
 \label{tab:headline}
 \end{table*}
 
-Table~\ref{tab:headline} and Fig.~\ref{fig:acc} give the headline. Both models fail most
-prompts under the strict rule. SD-1.5 reaches 0.21 on counting and only 0.08 and 0.07 on
-colour binding and spatial relations (overall 0.12). SDXL reaches 0.33, 0.23 and 0.23
-(overall 0.26). The paired, prompt-clustered differences are $\Delta=+0.12$
+Table~\ref{tab:headline} gives the headline. Both models fail most
+prompts under the strict rule. SD-1.5 reaches 0.215 on counting and only 0.080 and 0.070 on
+colour binding and spatial relations (overall 0.122). SDXL reaches 0.330, 0.230 and 0.230
+(overall 0.263). The paired, prompt-clustered differences are $\Delta=+0.115$
 [0.02, 0.21] for counting (Holm $p=0.014$), $+0.15$ [0.07, 0.23] for colour binding
 ($p=0.001$) and $+0.16$ [0.09, 0.24] for spatial relations ($p=0.0005$). H1 is therefore
 supported. H2 is inconclusive: the counting gain is nominally the smallest, but its interval
@@ -265,12 +256,7 @@ frequent for spatial prompts (0.24 for SD-1.5, 0.35 for SDXL), so the upper boun
 the table.
 
 \paragraph{Difficulty.}
-\begin{figure}[t]
-\centering\figorplaceholder{fig5_difficulty.png}{\linewidth}
-\caption{Left: counting accuracy versus N (H3). Right: typical versus atypical colour within
-prior-conflict pairs, and swap versus leakage failures (H4).}
-\label{fig:diff}
-\end{figure}
+
 Counting accuracy falls steeply with N for SD-1.5 (0.49, 0.25, 0.08, 0.04 for N=2--5,
 supporting H3 for that model). For SDXL it falls from 0.60 at N=2 to 0.08 at N=4 but rises to
 0.24 at N=5, so H3 is inconclusive overall; with 25 prompts per cell the N=5 value has a
@@ -288,31 +274,50 @@ ratio test. The COCO real-image check matched 0.75 of ground-truth labels (count
 spatial 0.93), below the 0.80 gate, which is why counting is flagged in
 Sec.~\ref{sec:validation}. Across SD-1.5's four seeds the per-seed spread is 0.02 for colour
 and 0.04 for spatial relations, well below the model gaps, but 0.18 for counting (one seed
-reached 0.34), larger than the 0.12 counting gap. SDXL has one seed, so its spread is not
+reached 0.34), larger than the 0.115 counting gap. SDXL has one seed, so its spread is not
 measured.
 
 % ---------------------------------------------------------------------------------------
+
+\section{Ablation: colour reader}
+\begin{table}[t]
+\centering\small
+\tableorplaceholder{ablation.tex}
+\caption{Colour-reader ablation on the same 80 development colour images and reference
+labels. Each tuned arm uses the same grid and selection objective; no test label or
+threshold is used for selection.}
+\label{tab:ablation}
+\end{table}
+Table~\ref{tab:ablation} separates calibration from reader choice. Tuning HSV raises
+agreement from 0.611 to 0.639; tuned CLIP reaches 0.667, a further difference of 0.029
+using the unrounded values. This is descriptive development evidence, not a test-set
+improvement or a statistical significance claim. CLIP may share priors with the AI
+reference. The result therefore supports the selected development configuration while
+leaving the human-validity question open. Per-image ablation verdicts and reference
+labels are committed as logs; cache mode reruns the development grid without changing
+the frozen test configuration.
+
 \section{Is the Verifier Reliable?}
 \label{sec:validation}
 One hundred test images were sampled before any labelling, stratified by model $\times$ skill
 and by verifier verdict (40\% pass, 40\% fail, 20\% uncertain); model accuracies in the
 ranking check are Horvitz--Thompson weighted. \textbf{Deviation from the proposal:} instead of
-two blind human annotators and an adjudicator, the reference labels come from a single automated
-vision--language annotator that saw only the prompt and image, in shuffled
+two blind human annotators and an adjudicator, the reference labels come from a single AI
+vision--language annotator (Claude) that saw only the prompt and image, in shuffled
 order, and followed the written guideline (\texttt{human/GUIDELINES.md}). Its labels are
-stored with \texttt{annotator=automated-vlm}. The resulting $\kappa$ therefore measures agreement
+stored with \texttt{annotator=claude-ai}. The resulting $\kappa$ therefore measures agreement
 between two automatic graders (detector rules and a VLM), not grader reliability against
 humans; a VLM annotator may share failure modes with the CLIP colour reader, and
 inter-annotator agreement cannot be computed with one annotator.
 
 \begin{figure*}[t]
 \centering\figorplaceholder{fig6_validation.png}{0.9\textwidth}
-\caption{Verifier versus the automated-annotator reference: confusion matrices per skill, and
+\caption{Verifier versus the AI-annotator reference: confusion matrices per skill, and
 false-pass / false-fail rates per model.}
 \label{fig:val}
 \end{figure*}
 
-Fig.~\ref{fig:val} compares the verifier with the automated reference on all 100 images. Counting
+Fig.~\ref{fig:val} compares the verifier with the AI reference on all 100 images. Counting
 agrees best: $p_o=0.79$, $\kappa=0.65$ [0.47, 0.84], reference pass rate 0.56, with no false
 passes or false fails (all disagreements are verifier \emph{uncertain} on images the
 reference judged). Colour binding reaches $p_o=0.67$, $\kappa=0.46$ [0.22, 0.69] (prevalence
@@ -330,16 +335,11 @@ SDXL, spatial 2/8 vs 2/5), but with 4--10 images per cell only a large differenc
 shown. Replacing verifier verdicts with reference labels (Horvitz--Thompson weighted), the
 SDXL--SD-1.5 gap is 0.39 [0.18, 0.61] for colour binding, so the ranking survives and widens.
 For spatial relations it is 0.19 [$-0.14$, 0.52] and for counting 0.04 [$-0.04$, 0.07]; both
-are indistinguishable from zero. The verifier's counting gap of 0.12 is the least robust of the
+are indistinguishable from zero. The verifier's counting gap of 0.115 is the least robust of the
 three conclusions.
 
 \paragraph{Error taxonomy.}
-\begin{figure}[t]
-\centering\figorplaceholder{fig7_taxonomy.png}{\linewidth}
-\caption{Causes of verifier--reference disagreement, separating generation failures from
-verifier failures.}
-\label{fig:tax}
-\end{figure}
+
 Where the verifier and reference agree, most fails are genuine generation failures: missing
 second objects (an umbrella, a cow or an elephant never drawn), colour swaps, and counts off
 by one. Disagreements fall into three groups. Uncertain counting verdicts are images the
@@ -349,7 +349,7 @@ appears in the scene but on the wrong object or on a lookalike object, and from 
 disagreements come from objects that overlap or contain one another (a bear sitting on a
 book, a backpack worn under an umbrella), where box centres do not capture the relation the
 reference judges. These disagreements were not given a formal cause label in this run
-(\emph{unassigned} in Fig.~\ref{fig:tax}).
+(retained as \emph{unassigned} in the saved taxonomy).
 
 \begin{figure*}[t]
 \centering\figorplaceholder{fig3_examples.png}{0.9\textwidth}
@@ -359,6 +359,28 @@ uncertain case.}
 \end{figure*}
 
 % ---------------------------------------------------------------------------------------
+
+\section{Changes from the proposal}
+The supplied proposal planned 2,400 test images (four seeds per model), independent
+human double annotation of 100 images and adjudication. The completed run has 1,500
+test images because SDXL was reduced to seed 1 under the compute budget; SD-1.5 retains
+seeds 0--3. Human double annotation and adjudication were not completed. Claude provided
+240 development labels and 100 test-reference labels; these are AI labels, not human
+labels. A full cause-labelled disagreement taxonomy also remains incomplete.
+
+Gate 1 did not pass in full: development colour/spatial agreement exceeds 0.60,
+counting does not, and COCO match is 0.75 against the 0.80 gate. Gate 2 is complete for
+the reduced image design. Gate 3 mirror and applicable shuffle controls pass. Gate 4
+human validation is incomplete. Gate 5 supports offline replay of committed per-image
+verdict evidence; optional downloaded caches rerun verification. No test threshold was
+tuned during this finalisation. The reader ablation uses development data only.
+
+The proposed directions are retained: H1 is supported by verifier scores; H2--H4 are
+inconclusive; H5 is not supported, with spatial rather than colour agreement lowest.
+The failed counting gate remains a negative result, not a reason to rewrite a
+hypothesis. A fresh clone on this laptop can be tested here; a second physical machine
+and both authors' signatures remain checks for the team to perform.
+
 \section{Limitations}
 Three hundred prompts and 100 reference labels give estimates with visible uncertainty; with 33
 images per skill the $\kappa$ interval is roughly $\pm0.15$--$0.20$, and 17 images per
@@ -372,7 +394,7 @@ the same 100 images (\texttt{python -m compbench.human pages}) is the most impor
 and would replace these numbers without any other change to the pipeline.
 
 \section{Conclusion}
-SDXL outperforms SD-1.5 on counting, colour binding and spatial relations by 12--16 points
+SDXL outperforms SD-1.5 on counting, colour binding and spatial relations by 11.5--16 percentage points
 of strict accuracy (H1 supported; H2--H4 inconclusive), yet both models fail most
 compositional prompts. Treated as a measurement instrument, the detector-based verifier is
 not uniformly trustworthy: none of the three skills passes both reliability checks. Counting
@@ -381,11 +403,37 @@ agree only moderately ($\kappa$ 0.46 and 0.29), so H5 fails. Once grader error i
 for, only the colour-binding ranking is robust. The counting and spatial gaps should be
 reported with their verifier-dependence attached, and confirmed with human labels.
 
+\paragraph{Implementation and reuse.} The project implements prompt construction, rule
+post-processing, calibration, bootstrap statistics and error analysis. Pretrained model
+inference is reused through Diffusers/Transformers: SD-1.5, SDXL, GroundingDINO, SAM
+and CLIP are not trained by this team. GenEval is the conceptual reference for grading
+rules. Repositories, checkpoints and COCO data are credited in the README.
+
 \paragraph{Reproducibility.} Code, frozen prompts, configuration hashes and generation logs:
-\url{https://github.com/Mr-Oggy-bot/compositionality-benchmark}. \texttt{bash run\_all.sh} regenerates every table and figure.
+\url{https://github.com/Mr-Oggy-bot/compositionality-benchmark}. \texttt{bash run\_all.sh} regenerates the main table, reference analysis and ablation
+table offline from committed per-image evidence. It reuses committed controls and image
+examples. After downloading the data release, \texttt{bash run\_all.sh --from-cache}
+reruns verification, controls and the development ablation from caches.
 
 {\small
 \IfFileExists{ieeenat_fullname.bst}{\bibliographystyle{ieeenat_fullname}}{\bibliographystyle{plain}}
 \bibliography{refs}
 }
+
+\section*{Contribution statement and AI declaration}
+\textbf{Assigned submission responsibilities:} Shrey Singh: data preparation and
+image-generation/experiment execution. Manan Gangawal: evaluation/reproducibility
+review, report and presentation review. Both authors must verify that this requested
+allocation matches their completed work before signing; it is not an independently
+verified contribution history.
+
+\textbf{AI use:} Claude supplied 240 development and 100 test-reference labels;
+these are AI annotations, not human ground truth. ChatGPT/Codex assisted final
+reproducibility code, ablation scripts, report editing, slides and packaging.
+Historical assistance beyond the saved records has not been independently audited.
+Both authors remain responsible for checking the code, numbers, citations and claims.
+
+\noindent Shrey Singh signature: \rule{2.5cm}{0.3pt}\\[5pt]
+Manan Gangawal signature: \rule{2.2cm}{0.3pt}\\[5pt]
+Date: \rule{2cm}{0.3pt}
 \end{document}

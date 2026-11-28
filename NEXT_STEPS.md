@@ -1,33 +1,22 @@
-# Status and what is left
+# Final submission status
 
-## Done (2026-11-28)
+Team: Shrey Singh (1024030973), Manan Gangawal (1024030966). Problem P41.
 
-* Pipeline fixed for Windows, models pinned, all tests pass (`tests/test_core.py`, `tests/smoke_pipeline.py`).
-* 240 dev images generated, detected and verified.
-* Dev reference labels: **automated vision-language annotator**, blind, in `human/labels/dev_reference.csv`.
-  These are *not* human labels; the report says so.
-* Gate 1: verifier calibrated and **frozen** (`configs/verifier.json`, hash `cf742f1e`).
-  Dev kappa: spatial 0.77, colour 0.67 (CLIP reader), counting 0.34.
-  COCO real-image check 0.75 (< 0.80). Counting is reported as *not reliably measurable*
-  (pre-declared rule); the thresholds were not re-tuned.
-* Design: 300 prompts, SD-1.5 x 4 seeds + SDXL x 1 seed (seed 1, from Kaggle) = 1,500 test images.
+The repository contains frozen experiment evidence and an offline reproduction command.
+See README.md for dataset/checkpoint credits, data-release links and the AI declaration.
+The required submission bundle is UCS532_P41_1024030973_1024030966.zip.
 
-## Done (2026-11-29)
+## Required author actions
 
-* Test images and detections complete (1,200 SD-1.5 + 300 SDXL); verify, score, controls,
-  COCO rescore, figures done (`run_post_detect.sh`, log `logs/post_detect.log`).
-* 100-image validation sample labelled blind by the **automated annotator** (`human/labels/test_A.csv`,
-  `annotator=automated-vlm`), analysed in single-annotator mode (`results/tables/human_validation.json`).
-* `report/main.tex` filled with the real numbers. An Overleaf bundle is in `report_overleaf.zip`
-  (upload as a new project; `main.tex` is at its top level).
+- Verify the assigned contribution statement against work actually completed.
+- Both authors sign the declaration on the final report page.
+- Run bash run_all.sh from a fresh clone on a second physical machine. The available
+  automated validation is a separate clean clone on this same laptop.
+- Upload the signed bundle to the actual course form before 29 November 2026,
+  11:59 PM IST. The announcement supplied here contains only [link], not a form URL.
 
-## Still to do (you)
+## Scientific limitations that remain declared
 
-1. Put your names / roll numbers in `\author{...}` in `report/main.tex` (the remaining red marker), then compile.
-   The repository URL has been filled in.
-2. Optional but better: two people label `human/label_test.html` blind (`test_A.csv`,
-   `test_B.csv`), then `python -m compbench.human analyse` and `python -m compbench.figures`,
-   and update the validation numbers and the "Deviation" wording in the report.
-
-**Do not present the automated labels as human labels.** The report's validation section already
-states the deviation; keep it if the labels are not replaced.
+The original human double annotation/adjudication was not completed. Claude supplied
+240 development and 100 validation reference labels. Counting/COCO reliability gates
+failed. These outcomes are not changed by packaging the submission.

@@ -104,12 +104,12 @@ def fig6(hv: dict) -> None:
         ax.set_xticks(range(3), short)
         ax.set_yticks(range(3), short)
         k = hv["per_skill"][s]["kappa"]
-        ax.set_title(f"{SKILL_NAMES[s]}  κ={k:.2f}", fontsize=8)
+        ax.set_title(f"{SKILL_NAMES[s]}  Îº={k:.2f}", fontsize=8)
         ax.set_xlabel("verifier")
     src = hv.get("reference_source", {})
-    automated = any("automated" in a.lower() for a in
+    automated = any(any(key in a.lower() for key in ("automated", "claude", "vlm", "ai")) for a in
                     src.get("annotators_A", []) + src.get("annotators_B", []))
-    axes[0].set_ylabel("Automated reference" if automated else "human reference")
+    axes[0].set_ylabel("AI reference (Claude)" if automated else "human reference")
     ax = axes[3]
     x = np.arange(len(SKILLS))
     w = 0.2
@@ -145,7 +145,7 @@ def fig7(hv: dict) -> None:
             continue
         ax.barh(range(len(keys)), vals, left=left, color="#9e9e9e" if i == 0 else cmap(i), label=c)
         left += vals
-    ax.set_yticks(range(len(keys)), [f"{NAMES[k.split('/')[0]]} · {SKILL_NAMES[k.split('/')[1]]}" for k in keys])
+    ax.set_yticks(range(len(keys)), [f"{NAMES[k.split('/')[0]]} Â· {SKILL_NAMES[k.split('/')[1]]}" for k in keys])
     ax.set_xlabel("# validation images (reference = fail, or verifier disagrees)")
     ax.legend(frameon=False, fontsize=6, bbox_to_anchor=(1.01, 1), loc="upper left")
     fig.savefig(FIGURES_DIR / "fig7_taxonomy.png")

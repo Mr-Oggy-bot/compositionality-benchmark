@@ -262,7 +262,7 @@ def hypotheses(summary: dict, V: dict, by_skill: dict, deltas: dict) -> dict:
 
 
 def write_markdown(summary: dict, split: str) -> None:
-    L = [f"# Results — split `{split}`", "", "## Strict accuracy (prompt-clustered 95% CI)", "",
+    L = [f"# Results â€” split `{split}`", "", "## Strict accuracy (prompt-clustered 95% CI)", "",
          "| Model | Skill | Strict acc. | Upper bound | Uncertain | pass@4 | Coverage | per-seed |",
          "|---|---|---|---|---|---|---|---|"]
     for m, sk in summary["skills"].items():
@@ -276,8 +276,8 @@ def write_markdown(summary: dict, split: str) -> None:
                      f"{x['coverage']:.3f} | {seeds} |")
         L.append(f"| {m} | **overall** | {sk.get('overall', float('nan')):.3f} | | | | | |")
     if summary["paired"]:
-        L += ["", "## Paired comparison  Δ = SDXL − SD-1.5", "",
-              "| Skill | Δ [95% CI] | Wilcoxon p | Holm p | Call |", "|---|---|---|---|---|"]
+        L += ["", "## Paired comparison  Î” = SDXL âˆ’ SD-1.5", "",
+              "| Skill | Î” [95% CI] | Wilcoxon p | Holm p | Call |", "|---|---|---|---|---|"]
         for s, r in summary["paired"].items():
             L.append(f"| {s} | {fmt_ci(r['delta'], r['lo'], r['hi'])} | {r['wilcoxon_p']:.4f} | "
                      f"{r['holm_p']:.4f} | {r['call']} |")
@@ -294,14 +294,14 @@ def write_latex(summary: dict, split: str) -> None:
         cells = []
         for s in SKILLS:
             x = sk.get(s)
-            cells.append(f"{x['strict_acc']:.2f} \\scriptsize{{[{x['strict_lo']:.2f}, {x['strict_hi']:.2f}]}}"
+            cells.append(f"{x['strict_acc']:.3f} \\scriptsize{{[{x['strict_lo']:.3f}, {x['strict_hi']:.3f}]}}"
                          if x else "--")
-        rows.append(f"{names.get(m, m)} & " + " & ".join(cells) + f" & {sk.get('overall', float('nan')):.2f} \\\\")
+        rows.append(f"{names.get(m, m)} & " + " & ".join(cells) + f" & {sk.get('overall', float('nan')):.3f} \\\\")
     if summary["paired"]:
         cells = []
         for s in SKILLS:
             r = summary["paired"].get(s)
-            cells.append(f"{r['delta']:+.2f} \\scriptsize{{[{r['lo']:+.2f}, {r['hi']:+.2f}]}}" if r else "--")
+            cells.append(f"{r['delta']:+.3f} \\scriptsize{{[{r['lo']:+.3f}, {r['hi']:+.3f}]}}" if r else "--")
         rows.append("\\midrule\n$\\Delta$ & " + " & ".join(cells) + " & \\\\")
     tex = ("\\begin{tabular}{lcccc}\n\\toprule\nModel & Counting & Colour binding & Spatial & Overall \\\\\n"
            "\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")

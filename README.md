@@ -1,178 +1,189 @@
-# P41 — A Compositionality Benchmark for Text-to-Image Models
+# UCS532 P41: Compositionality Benchmark
 
-*Does the image do what the prompt says, and can a detector be trusted to judge it?*
+**Shrey Singh (1024030973) and Manan Gangawal (1024030966)**
+Public repository: https://github.com/Mr-Oggy-bot/compositionality-benchmark
 
-This repository implements the UCS532 proposal. It tests SD-1.5 and SDXL on 300 frozen
-prompts (100 counting, 100 colour binding, 100 spatial), generating 4 seeds per prompt for SD-1.5 and 1 for SDXL
-(compute-limited; see report), 1,500 images in all. A GroundingDINO + SAM verifier gives each image a
-pass / fail / uncertain verdict and a reason. The verifier is checked against a single
-automated vision--language reference annotator in the current run. The planned validation
-with two blind human annotators remains future work.
+Does an image satisfy the prompt's object counts, colour bindings and spatial relations,
+and can the automatic grader be trusted? We compare pretrained SD-1.5 and SDXL using a
+balanced, frozen benchmark and a GroundingDINO/SAM verifier. No diffusion model or detector
+is trained by this project. This is an evaluation and reliability study.
 
-The repository includes source code, frozen prompts and configurations, reference labels,
-verdicts, result tables and figures, and the LaTeX report with its Overleaf upload bundle.
-Generated image datasets, detection caches, local logs, and Kaggle transfer archives are
-excluded from Git. Images, caches, and logs can be downloaded separately from the data
-release below. Restore these before running the CPU pipeline on a fresh clone. The report
-bundle can be compiled independently using the included figures and tables.
+## Main result
 
-## Download experiment data
+Strict accuracy counts uncertain verdicts as not passed. Intervals resample prompts, not
+individual seeds. The committed table is `results/tables/test_headline.csv`.
+
+| Model | Counting | Colour binding | Spatial relations | Overall |
+|---|---:|---:|---:|---:|
+| SD-1.5 | 0.215 | 0.080 | 0.070 | 0.122 |
+| SDXL | 0.330 | 0.230 | 0.230 | 0.263 |
+| SDXL minus SD-1.5 | +0.115 | +0.150 | +0.160 | |
+
+All three paired comparisons favour SDXL after Holm correction. However, **counting is
+not reliably measurable by this verifier**: its COCO check fails. The single AI reference
+supports a robust colour ranking; corrected counting/spatial intervals contain zero.
+These are not human-validated reliability results. Negative and incomplete gates are
+reported in the report, not hidden.
+
+## Dataset, subset and downloads
+
+The project generates **300 test prompts** (100 counting, 100 colour binding, 100 spatial)
+and **30 disjoint-vocabulary development prompts**. Tiny frozen prompt/annotation manifests
+are retained as benchmark definitions and experimental evidence; image datasets and caches
+are external downloads. The reported subset is:
+
+- SD-1.5 test: 300 prompts x seeds **0, 1, 2, 3** = **1,200 images**.
+- SDXL test: 300 prompts x seed **1** = **300 images**.
+- Development: 30 prompts x 4 seeds x 2 models = **240 images**.
+- Reference validation: **100 test images**, stratified by model, skill and verifier verdict.
+- Real-image control: **60 COCO val2017 images**, 30 counting and 30 spatial; exact item IDs
+  are in `data/coco_check/items.jsonl`. Original data: https://cocodataset.org/#download.
 
 [Experiment data v1](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/tag/data-v1)
-contains three ZIP archives and a checksum file. No Kaggle notebooks or Kaggle transfer
-archives are included in these data downloads.
+contains the downloads below. Extra/partial runs in the image release are retained for
+provenance and excluded from every reported test table. No Kaggle archive is included.
 
-| Download | Contents after extraction |
+| Download | Contents |
 |---|---|
-| [images.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/images.zip) | `data/images/` (development and test images, generation manifests, and retained partial runs) and `data/coco_check/` (COCO check images and item list) |
-| [detection-caches.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip) | `data/detections/` (five development, test, and COCO detection caches) |
-| [logs.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/logs.zip) | `logs/` (nine pipeline execution logs) |
-| [SHA256SUMS.txt](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/SHA256SUMS.txt) | SHA-256 checksums for the three ZIP archives |
+| [images.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/images.zip) | 1.34 GiB; `data/images/` and `data/coco_check/`, including generation manifests |
+| [detection-caches.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip) | 38 MiB; five cached detection files in `data/detections/` |
+| [logs.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/logs.zip) | Original pipeline logs in `logs/` |
+| [SHA256SUMS.txt](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/SHA256SUMS.txt) | Archive SHA-256 checksums |
 
-The exact download sizes, file counts, and checksums are recorded in
-[`data/RELEASE_MANIFEST.json`](data/RELEASE_MANIFEST.json).
+Exact sizes and hashes: [`data/RELEASE_MANIFEST.json`](data/RELEASE_MANIFEST.json).
+Extract ZIPs at the repository root. No checkpoint download is needed for offline table replay.
 
-From the repository root, using Git Bash or Linux:
+## Requirements and one-command reproduction
+
+Python 3.12 and Git Bash/Linux Bash are used for the CPU path:
+
+```bash
+python -m pip install -r requirements-cpu.txt
+bash run_all.sh
+```
+
+`requirements.txt` lists the full CPU/GPU pipeline dependencies. `requirements-cpu.txt`
+pins the versions used to validate offline replay. The default command works offline
+from a fresh clone: it verifies the frozen prompt/configuration hashes and expected image
+counts/seeds, rescoring the **committed per-image verdict logs**, regenerating the main table,
+reference analysis, development ablation table and statistical figures. Committed control
+results and failure-example images are retained. This mode is evidence replay, not a claim
+that GPU inference has been rerun.
+
+Outputs include `results/tables/test_headline.csv`, `test_headline.tex`, `test_summary.json`,
+`human_validation.json`, `ablation.csv`, and a seed/version/runtime log at
+`results/logs/reproduction.log`. The main table's numbers are recomputed, not copied.
+
+For independent rule verification, download caches first (Git Bash/Linux):
+
+```bash
+curl --fail --location --output detection-caches.zip https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip
+curl --fail --location --output SHA256SUMS.txt https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/SHA256SUMS.txt
+# Compare its SHA-256 with the detection-caches.zip entry in SHA256SUMS.txt.
+python -m zipfile -e detection-caches.zip .
+bash run_all.sh --from-cache
+```
+
+The cache path reruns dev/test verification, COCO scoring, controls and the development
+colour-reader grid. The config remains frozen. Existing figure examples remain available
+without downloading all images. To restore the original images and logs as well:
 
 ```bash
 curl --fail --location --output images.zip https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/images.zip
-curl --fail --location --output detection-caches.zip https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip
 curl --fail --location --output logs.zip https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/logs.zip
-curl --fail --location --output SHA256SUMS.txt https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/SHA256SUMS.txt
 sha256sum --check SHA256SUMS.txt
 python -m zipfile -e images.zip .
-python -m zipfile -e detection-caches.zip .
 python -m zipfile -e logs.zip .
 ```
 
-Extract into the repository root so the archives restore the paths used by the code. The
-image archive includes extra and partial runs retained for provenance; the report specifies
-which runs contribute to its results. Keep the frozen configuration when reproducing the
-reported tables.
+Full regeneration needs `requirements.txt`, compatible CUDA PyTorch, checkpoint downloads
+and GPU time. `bash run_all.sh --gpu` uses four test seeds for SD-1.5 and **seed 1 only** for
+SDXL, matching the reported design. It does not automatically sample or relabel validation
+images, and it never recalibrates the frozen test configuration. Checkpoint caches are
+needed for an offline GPU demo; the CPU evidence-replay demo works without them.
 
-## Layout
+## Hardware, runtime and seeds
 
-```
-compbench/
-  vocab.py, prompts.py   O1  prompt suite: mirrored, difficulty-stratified, frozen by SHA-256
-  generate.py            GPU resumable generation; logs seed, SHA-256, settings, versions
-  detect.py              GPU GroundingDINO (noun-only) + SAM masks -> detection cache
-  boxes.py, colour.py,   O2  deterministic rules: NMS / group-box / part suppression,
-  rules.py, verify.py        count, HSV colour inside the mask, box geometry (CPU)
-  calibrate.py           N5  thresholds tuned on dev labels only, then frozen (Gate 1)
-  stats.py, score.py     O3  strict acc., upper bound, pass@4, cluster bootstrap, paired test, H1-H4
-  controls.py            6.4 mirror consistency, prompt shuffle, seed spread
-  coco_check.py          6.4 real-image check on 60 COCO val images (>= 80%)
-  human.py               O4/O5 stratified sample, blind labelling pages, kappa, differential error, H5
-  annotate_page.py       self-contained HTML labelling tool (no server needed)
-  figures.py             Figs 3-7
-configs/verifier.json    all thresholds (start values until calibrate.py freezes them)
-configs/generation.json  models, resolutions, guidance, steps
-data/prompts/            test.jsonl (300), dev.jsonl (30), shuffle_map.json, prompts.lock.json
-human/GUIDELINES.md      annotation guideline
-tests/                   unit tests + synthetic end-to-end smoke test
-run_all.sh               regenerates every table and figure
-```
+Generation logs selected for the reported experiment are committed under
+`results/logs/generation_{dev,test}_{sd15,sdxl}.jsonl`; they contain individual seeds,
+checkpoint revisions, library versions, image SHA-256 and timings. Aggregates are in
+`results/logs/generation_summary.json`.
 
-The detection stage caches raw boxes (score ≥ 0.15) and **sparse HSV histograms** of each
-SAM mask. Every threshold in `configs/verifier.json` (τ_low/τ_high, margin c, HSV cut-offs,
-share thresholds, colour reader) can therefore be recalibrated on CPU in seconds, without
-running the GPU again. Each verdict records the config hash.
+| Stage | Hardware | Recorded generation time |
+|---|---|---:|
+| SD-1.5 test (1,200 images) | NVIDIA RTX 4060 Laptop GPU | 12,145.71 s (3.37 h) |
+| SDXL test (300 images, seed 1) | Kaggle Tesla T4 hardware | 18,457.31 s (5.13 GPU-image h) |
+| SD-1.5 development | RTX 4060 Laptop GPU | 1,581.98 s |
+| SDXL development | RTX 4060 Laptop GPU, CPU offload | 30,191.22 s |
 
-## Setup
+These are sums of per-image generation times, **not parallel wall-clock durations**;
+model loading/detection is excluded. CPU replay took approximately 14 seconds in the
+initial finalisation run on this laptop; use the committed reproduction log for the
+measured run and environment. Different GPUs can produce different images despite seeds.
+Generation uses 50 steps and fp16: SD-1.5 is 512 px, PNDM, guidance 7.5; SDXL is 1024 px,
+Euler, guidance 5.0, no refiner. Bootstrap/random seeds are fixed in code and printed
+by the reproduction command.
 
-```bash
-python -m pip install -r requirements.txt          # install a CUDA build of torch first (see file)
-python tests/test_core.py                          # unit tests (CPU)
-python tests/smoke_pipeline.py                     # full pipeline on synthetic data (CPU)
-```
+## Ablation, extension and proposal changes
 
-An RTX 4060 (8 GB) runs SD-1.5 directly. Run SDXL with `--low-vram` (CPU offload + VAE
-tiling). A free Colab/Kaggle T4 also works: copy the repo, `pip install -r requirements.txt`,
-and run the same commands. Every GPU stage resumes where it stopped.
+The development-only colour-reader ablation uses the same 80 colour images/reference
+labels: initial HSV kappa **0.611**, tuned HSV **0.639**, tuned CLIP **0.667**. It is a
+descriptive dev comparison, not a claimed test gain. Evidence is committed in
+`results/ablation_logs/`; `python -m compbench.ablate` reconstructs its table.
 
-## Runbook (follows the proposal's gates)
+The extension investigates differential grader error. Reference-corrected SDXL-minus-SD1.5
+gaps are counting **0.036 [-0.038, 0.073]**, colour **0.390 [0.184, 0.606]**, spatial
+**0.193 [-0.139, 0.522]**. Only colour excludes zero. AI-reference agreement is
+kappa **0.654 / 0.457 / 0.291** for counting/colour/spatial.
 
-**Phase 1 — Weeks 3–4 → Gate 1 (config frozen)**
-```bash
-python -m compbench.prompts                        # already done: suite frozen, lock written
-python -m compbench.generate --model sd15 --split dev
-python -m compbench.generate --model sdxl --split dev --low-vram
-python -m compbench.generate --model sdxl --split dev --guidance 7.5 --tag g75 --low-vram   # fixed-guidance check
-python -m compbench.detect --split dev --model sd15 --clip
-python -m compbench.detect --split dev --model sdxl --clip
-python -m compbench.verify --split dev
-python -m compbench.human pages --split dev        # label the 240 dev images -> human/labels/dev_A.csv
-python -m compbench.calibrate                      # picks thresholds + HSV vs CLIP reader, FREEZES config
-# COCO real-image check (download annotations_trainval2017.zip from cocodataset.org first)
-python -m compbench.coco_check build --ann path/to/instances_val2017.json
-python -m compbench.coco_check detect && python -m compbench.coco_check score   # must be >= 0.80
-```
-*Gate 1 check:* `prompts --check` reports OK, `configs/verifier.json` has `"frozen": true`,
-and the COCO check is ≥ 0.80.
+The proposal planned 2,400 test images and two independent human annotators. The actual
+run reduces SDXL to one test seed and uses one AI annotator. Human adjudication and the
+fully cause-labelled taxonomy remain incomplete. Gate 1 fails in full (counting dev
+kappa 0.339, COCO match 0.750 < 0.800); Gate 2 is complete for the reduced design;
+Gate 3 mirror/applicable shuffle controls pass; Gate 4 human validation is incomplete.
+Offline replay supports Gate 5. H1 is supported by verifier scores, H2-H4 are inconclusive,
+and H5 is not supported. None of the hypotheses was changed to fit the test result.
 
-**Phase 2 — Weeks 4–5 → Gate 2 (images logged)**
-```bash
-python -m compbench.generate --model sd15 --split test
-python -m compbench.generate --model sdxl --split test --low-vram      # fallback: --seeds 0 1
-```
-**Phase 3 — Weeks 5–6 → Gate 3 (Week-6 checkpoint)**
-```bash
-python -m compbench.detect --split test --model sd15 --with-shuffle
-python -m compbench.detect --split test --model sdxl --with-shuffle
-python -m compbench.verify --split test
-python -m compbench.score --split test             # results/tables/test_results.md (+ .csv, .tex)
-python -m compbench.controls --split test          # mirror failure blocks reporting (exit 2)
-python -m compbench.human audit                    # 5% visual audit page
-```
-**Phase 4 — Weeks 6–8 → Gate 4 (κ reported)**
-```bash
-python -m compbench.human sample                   # ONCE, before anyone labels
-python -m compbench.human pages                    # human/label_test.html for annotators A and B
-python -m compbench.human adjudicate               # third person resolves disagreements
-python -m compbench.human taxonomy                 # assign a cause to each verifier-vs-reference disagreement
-python -m compbench.human analyse                  # κ per skill and model, confusion, FP/FF, ranking check, H5
-```
-**Phase 5 — Weeks 8–9 → Gate 5**
-```bash
-bash run_all.sh                                    # every table and figure from frozen artefacts
-```
+## Credits and reused assets
 
-## What is computed where
+Our project code implements the benchmark templates, post-processing rules, calibration,
+statistics and orchestration, with declared AI assistance. Pretrained inference and its
+underlying implementations are reused; no model training is claimed.
 
-| Proposal item | Output |
+| Asset | Source and use |
 |---|---|
-| Strict accuracy, upper bound, uncertain rate, pass@4, coverage, overall | `results/tables/test_headline.csv`, `test_results.md`, `test_headline.tex` |
-| Paired Δ, bootstrap CI, Wilcoxon + Holm | `results/tables/test_paired.csv` |
-| Difficulty cells (N, neutral/prior, typical/atypical, axis) | `results/tables/test_difficulty.csv` |
-| H1–H4 calls | `results/tables/test_summary.json` → `hypotheses` |
-| Mirror / shuffle / seed spread / COCO | `results/tables/controls_test.json`, `coco_check.json` |
-| κ, p_o, prevalence, confusion, P/R/F1, false-pass / false-fail per model, Fisher test, HT-corrected ranking check, H5, taxonomy | `results/tables/human_validation.json` |
-| Figs 3–7 | `results/figures/` |
+| SD-1.5 | [Stable Diffusion v1.5 checkpoint](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5), revision `451f4fe16113bff5a5d2269ed5ad43b0592e9a14` |
+| SDXL | [Stability AI SDXL base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0), revision `462165984030d82259a11f4367a4eed129e94a7b` |
+| GroundingDINO | [IDEA Research code](https://github.com/IDEA-Research/GroundingDINO), [HF checkpoint](https://huggingface.co/IDEA-Research/grounding-dino-base), revision `12bdfa3120f3e7ec7b434d90674b3396eccf88eb` |
+| SAM | [Meta code](https://github.com/facebookresearch/segment-anything), [HF SAM ViT-B](https://huggingface.co/facebook/sam-vit-base), revision `70c1a07f894ebb5b307fd9eaaee97b9dfc16068f` |
+| CLIP | [OpenAI code](https://github.com/openai/CLIP), [ViT-L/14 checkpoint](https://huggingface.co/openai/clip-vit-large-patch14), revision `32bd64288804d66eefd0ccbe215aa642df71cc41` |
+| GenEval | [djghosh13/geneval](https://github.com/djghosh13/geneval), conceptual reference for object-focused grading and directional model comparison |
+| COCO val2017 | [Dataset and original terms](https://cocodataset.org/#download), 60 real-image control examples identified in the item manifest |
+| Model libraries | [Diffusers](https://github.com/huggingface/diffusers), [Transformers](https://github.com/huggingface/transformers), [PyTorch](https://github.com/pytorch/pytorch) |
+| CPU/statistical libraries | NumPy, SciPy, scikit-learn, Pillow and Matplotlib; versions in the reproduction log |
+| Report formatting | [Official CVPR author kit](https://github.com/cvpr-org/author-kit), `cvpr.sty` and `ieeenat_fullname.bst` reused with their embedded notices |
 
-## Splitting the GPU work (optional)
+Related research papers and methods are cited in `report/refs.bib` and positioned in the
+report. The prompt suite is project-generated; it is not a downloaded GenEval test set.
 
-* `run_gpu_queue.sh` runs every remaining GPU stage in order and resumes after any stop.
-* `kaggle/sdxl_seed1_kaggle.ipynb` generates SDXL seed 1 on Kaggle's 2x T4 (`generate --shard i/n --tag`);
-  `kaggle/sd15_detect_kaggle.ipynb` computes SD-1.5 detection caches there (`detect --shard i/n --out`).
-* `python -m compbench.merge_images --zip ...` and `python -m compbench.merge_detections --zip ...`
-  merge the results (hash-checked, de-duplicated, provenance recorded). `kaggle/autopilot.sh`
-  automates download and merge through the Kaggle CLI.
-* With one reference annotator (`human/labels/test_A.csv` only), `human analyse` runs in
-  single-annotator mode and reports inter-annotator agreement as unavailable.
+## Contribution statement and AI declaration
 
-## Implementation notes
+Responsibilities allocated for this submission, which **both authors must verify before
+signing**: Shrey Singh handles data preparation and image-generation/experiment execution;
+Manan Gangawal handles evaluation/reproducibility review and report/presentation review.
+This allocation must be corrected if it differs from completed individual work.
 
-* **Denominators** count every generated image. A missing object counts as a fail, and so
-  does an image blocked by the SD-1.5 safety checker (blocked images are also counted
-  separately).
-* **κ** compares three classes: verifier *uncertain* ↔ human *cannot tell*. A binary κ
-  (pass vs. not pass) is reported alongside it.
-* The validation sample is stratified by verifier verdict. The model accuracies in the
-  ranking check are therefore Horvitz–Thompson weighted (`ht_weight` in
-  `human/validation_sample.csv`). The κ values describe the sample as drawn.
-* All five models are pinned to Hugging Face commit hashes (diffusion models in
-  `configs/generation.json`, detector models in `compbench/detect.py`). The generation log
-  records the library versions for every image.
-* Keep the Python environment outside OneDrive (e.g. `python -m venv %USERPROFILE%\venvs\compbench`),
-  otherwise OneDrive tries to sync several GB of torch.
+**Claude supplied 240 development annotations and 100 test-reference annotations. They
+are AI labels, not human ground truth.** ChatGPT/Codex assisted the finalisation with
+reproducibility code, ablation scripts, report editing, slides and packaging. Historical
+AI assistance beyond the available records has not been independently audited. The
+reference-source limitation is carried into the report's conclusions. Both authors must
+review the code, figures, citations and claims, sign the declarations, and be able to
+explain the work individually.
+
+## Checks and remaining author actions
+
+`python tests/test_core.py` runs CPU rule/statistic tests. The actual finalisation checks
+and current status are recorded in the submission checklist. A local fresh-clone check
+is distinct from the instructor's **second physical machine** check, which the team must
+perform. Signature lines are intentionally blank: no signature is fabricated.

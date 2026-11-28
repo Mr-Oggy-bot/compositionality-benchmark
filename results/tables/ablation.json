@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "arm": "start_hsv",
+      "kappa": 0.6114790286975719,
+      "n_images": 80,
+      "split": "dev"
+    },
+    {
+      "arm": "tuned_hsv",
+      "kappa": 0.6388261851015801,
+      "n_images": 80,
+      "split": "dev"
+    },
+    {
+      "arm": "tuned_clip",
+      "kappa": 0.6674364896073902,
+      "n_images": 80,
+      "split": "dev"
+    }
+  ],
+  "selection_split": "dev",
+  "test_retuned": false
+}
