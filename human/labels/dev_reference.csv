@@ -1,0 +1,241 @@
+uid,label,note,annotator,time
+sdxl:dev_spa_05_s2,fail,"giraffe in front of truck, centre right of truck",automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_09_s2,fail,one boat,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_04_s0,pass,five incl. edge,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_09_s2,fail,no keyboard,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_09_s1,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_06_s0,fail,"green truck, no boat",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_02_s0,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_09_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_07_s3,cannot tell,"side by side, little vertical offset (guideline: cannot tell)",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_06_s1,cannot tell,three whole cakes plus a slice,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_05_s3,fail,giraffes only painted,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_08_s3,cannot tell,side by side,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_05_s3,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_10_s3,pass,third bear partly at edge,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_01_s2,fail,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_01_s1,fail,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_04_s1,fail,four giraffes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_04_s2,cannot tell,"bike on bench, heavy overlap",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_02_s3,cannot tell,"bike in front of bench, no offset",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_07_s2,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_08_s0,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_06_s1,pass,third cake at edge,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_06_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_02_s2,fail,about six buses,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_07_s2,pass,giraffe visible above truck,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_08_s0,pass,five pots on shelf,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_03_s1,fail,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_03_s2,fail,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_10_s2,fail,no hydrant,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_03_s0,fail,no kite,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_01_s0,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_02_s1,fail,four buses,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_03_s1,fail,three trucks,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_09_s0,fail,no kite,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_03_s1,fail,"no clear bench, not above",automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_01_s0,fail,one bicycle,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_06_s2,fail,no giraffe,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_06_s3,cannot tell,giraffe inside truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_06_s3,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_05_s1,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_05_s0,cannot tell,giraffes overlap truck,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_01_s0,cannot tell,bike in front of bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_01_s1,fail,bikes right of bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_10_s1,cannot tell,kite-like banner directly above boat,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_06_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_04_s2,cannot tell,four clear plus partial,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_08_s3,cannot tell,five or six pots,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_04_s3,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_08_s3,fail,four pots,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_02_s3,fail,"red-yellow bus, dark bench",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_06_s3,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_05_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_05_s1,cannot tell,boat half white half green,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_09_s0,fail,one boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_06_s3,fail,two cakes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_06_s2,pass,giraffe right of truck centre,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_05_s0,cannot tell,giraffe face over truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_05_s2,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_04_s0,pass,five giraffes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_10_s2,fail,no keyboard,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_10_s0,fail,no keyboard,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_03_s0,fail,no clear bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_04_s3,fail,bicycle behind/above bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_04_s2,fail,no clear purple kite,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_04_s3,cannot tell,"bike in front of bench, small offset",automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_10_s1,fail,red hydrant no keyboard,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_07_s0,pass,giraffe on truck,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_03_s1,pass,four trucks,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_08_s1,fail,about nine pots,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_06_s0,fail,slice plus one cake,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_07_s2,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_07_s1,fail,six toothbrushes,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_01_s0,fail,no bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_07_s2,cannot tell,three plus a headless green handle,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_09_s3,fail,keyboard black not blue,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_02_s2,cannot tell,bike on bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_10_s0,fail,two bears,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_03_s2,fail,no bicycle,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_03_s3,fail,five-six trucks,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_03_s3,fail,about six trucks,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_02_s1,fail,two buses,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_01_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_08_s0,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_06_s1,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_10_s0,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_10_s3,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_06_s0,fail,four cakes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_07_s1,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_02_s1,cannot tell,bike in front of bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_10_s3,fail,kite right of boat,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_07_s2,fail,about twelve,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_10_s0,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_07_s3,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_04_s3,fail,no kite,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_07_s2,pass,giraffe higher behind truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_02_s0,fail,bike left of bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_02_s3,fail,four buses,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_03_s0,fail,two trucks,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_04_s1,cannot tell,"yellow brush, not clearly a toothbrush",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_01_s1,fail,bench red,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_05_s3,cannot tell,giraffe head over truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_09_s2,fail,no clear kite or boat,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_03_s1,fail,no bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_07_s1,pass,giraffe centres higher,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_02_s0,fail,red box not bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_10_s3,cannot tell,"yellow sail-like shape, unclear if kite",automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_05_s3,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_07_s0,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_05_s0,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_07_s3,cannot tell,four or five incl. edge,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_01_s2,cannot tell,bike on bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_09_s3,fail,"piano keys white/black, base blue",automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_09_s0,fail,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_09_s0,fail,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_03_s0,fail,three trucks,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_02_s2,fail,no bus,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_03_s1,fail,no kite,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_03_s3,fail,no toothbrush,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_05_s1,fail,white car not boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_08_s2,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_06_s3,fail,no giraffe,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_01_s3,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_03_s2,pass,four trucks,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_09_s1,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_01_s1,fail,bikes right of bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_03_s3,cannot tell,bike in front of bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_04_s3,fail,no toothbrush,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_07_s3,cannot tell,giraffe inside truck bed,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_01_s1,fail,three-four bikes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_05_s3,cannot tell,truck half white half green,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_03_s2,fail,no toothbrush,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_05_s1,fail,giraffe right of truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_01_s3,fail,no bicycle,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_07_s3,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_01_s3,fail,three bikes,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_09_s1,fail,no keyboard,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_08_s1,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_06_s0,pass,green-hulled boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_09_s0,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_02_s1,fail,no bicycle,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_01_s3,fail,one bicycle,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_05_s1,pass,giraffe left of truck,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_03_s2,fail,about seven trucks,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_04_s0,fail,no toothbrush,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_10_s3,fail,no keyboard,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_09_s1,fail,"blue box/bench, no keyboard",automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_01_s2,fail,no bicycle,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_08_s1,cannot tell,side by side,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_07_s1,fail,seven toothbrushes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_02_s0,fail,bike left part of bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_08_s0,cannot tell,side by side,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_05_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_05_s1,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_09_s3,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_04_s0,fail,"kite mixed colours, brush purple",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_10_s0,fail,no keyboard,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_05_s0,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_06_s0,cannot tell,giraffe overlaps truck,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_08_s0,cannot tell,"giraffe in front, within margin",automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_02_s1,fail,colours swapped,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_09_s2,fail,four boats incl. small,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_08_s3,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_06_s1,fail,giraffes left/in front,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_06_s0,cannot tell,giraffe standing on truck,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_08_s1,pass,small giraffe below truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_08_s2,fail,about seven pots,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_10_s0,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_02_s3,fail,two buses,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_08_s2,fail,giraffes behind/above truck,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_03_s3,cannot tell,kite half yellow half purple,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_07_s1,pass,giraffe on truck,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_03_s0,fail,bike lower than bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_04_s1,fail,no bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_02_s0,pass,three buses,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_07_s0,fail,orange bucket not toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_06_s1,cannot tell,boat green-white mix,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_04_s1,pass,five giraffes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_05_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_02_s3,fail,no bicycle,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_01_s1,pass,second bike at edge,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_10_s1,cannot tell,"several kites, main kite above boat",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_10_s1,fail,two bears,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_05_s0,fail,no truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_02_s2,fail,one bus,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_07_s0,pass,"giraffe behind, higher",automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_04_s2,fail,no kite,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_06_s2,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_01_s0,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_10_s3,fail,hydrant yellow,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_03_s2,pass,bike on bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_05_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_01_s3,fail,no blue bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_04_s0,cannot tell,bike in front of bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_09_s1,fail,many boats,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_05_s3,fail,three-plus kites,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_07_s0,fail,three toothbrushes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_08_s1,fail,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_09_s3,pass,boat bow below kite,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_09_s1,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_08_s2,fail,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_05_s0,fail,one kite,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_10_s1,fail,no keyboard,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_08_s2,fail,giraffe centre higher than truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_08_s0,pass,five pots,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_04_s3,fail,four giraffes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_08_s3,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_09_s3,fail,many boats,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_07_s3,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_04_s2,fail,six heads,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_01_s3,cannot tell,bike under bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_01_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_09_s0,fail,three boats,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_09_s2,fail,keyboard grey,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_03_s0,fail,no kite,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_10_s2,fail,no kite,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_04_s2,fail,no bicycle,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_06_s1,fail,no boat,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_08_s2,fail,six pots,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_02_s2,fail,no bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_04_s0,fail,no bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_08_s1,pass,five pots,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_07_s1,fail,no toilet,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_10_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_04_s1,cannot tell,bike in front of bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_03_s3,pass,bike on bench,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_01_s0,fail,three-four bikes,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_09_s3,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_07_s0,fail,six toothbrushes,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_10_s2,fail,"kite on ground, no boat",automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_02_s1,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_01_s2,cannot tell,possible third bike at edge,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_06_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_spa_02_s2,fail,no bicycle,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_02_s0,cannot tell,two plus possible third at edge,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_spa_08_s3,cannot tell,giraffe inside truck,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_06_s3,pass,,automated-vlm,2026-11-28T15:07:35
+sd15:dev_cnt_10_s1,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_cnt_10_s2,pass,,automated-vlm,2026-11-28T15:07:35
+sdxl:dev_col_02_s3,fail,no bench,automated-vlm,2026-11-28T15:07:35
+sd15:dev_col_04_s1,fail,"no kite, toothbrush green",automated-vlm,2026-11-28T15:07:35

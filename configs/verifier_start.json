@@ -1,0 +1,79 @@
+{
+  "colour": {
+    "achromatic_s": 0.2,
+    "clip_fail_share": 0.2,
+    "clip_pass_share": 0.4,
+    "fail_share": 0.2,
+    "hue_bins": [
+      [
+        "red",
+        345,
+        360
+      ],
+      [
+        "red",
+        0,
+        15
+      ],
+      [
+        "orange",
+        15,
+        40
+      ],
+      [
+        "yellow",
+        40,
+        70
+      ],
+      [
+        "green",
+        70,
+        165
+      ],
+      [
+        "blue",
+        165,
+        255
+      ],
+      [
+        "purple",
+        255,
+        345
+      ]
+    ],
+    "mask_plausible": [
+      0.1,
+      0.98
+    ],
+    "min_pixels": 50,
+    "pass_share": 0.4,
+    "reader": "hsv",
+    "same_region_iou": 0.8,
+    "shadow_v": 0.15,
+    "white_v": 0.6
+  },
+  "detection": {
+    "colour": {
+      "tau_high": 0.4,
+      "tau_low": 0.25
+    },
+    "containment": 0.85,
+    "counting": {
+      "tau_high": 0.4,
+      "tau_low": 0.25
+    },
+    "group_box_min_children": 2,
+    "nms_iou": 0.5,
+    "same_object_iou": 0.9,
+    "spatial": {
+      "tau_high": 0.4,
+      "tau_low": 0.25
+    }
+  },
+  "frozen": false,
+  "spatial": {
+    "margin_c": 0.1,
+    "overlap_iou": 0.5
+  },
+  "version": "start-values"
+}

@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "dev": 30,
+    "test": 300
+  },
+  "files": {
+    "dev.jsonl": "1c1e256318a0e9a795658fcd16c3dc62e85abd792896f3c83b8887964f5347fa",
+    "shuffle_map.json": "e34eeca00ef51e4a17cb7b6d892fe4391935b6f636219489f28fd26aae797c72",
+    "test.jsonl": "5f1310686e2ec567aa38c21fc8f5901b830086f901681980b250e1d9ef06730d"
+  },
+  "template_version": "1.0"
+}

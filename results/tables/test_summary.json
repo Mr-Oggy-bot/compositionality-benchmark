@@ -1,0 +1,428 @@
+{
+  "difficulty": {
+    "sd15": {
+      "colour": {
+        "set": {
+          "neutral": {
+            "acc": 0.07,
+            "hi": 0.105,
+            "lo": 0.04,
+            "n_prompts": 50
+          },
+          "prior_conflict": {
+            "acc": 0.09,
+            "hi": 0.135,
+            "lo": 0.05,
+            "n_prompts": 50
+          }
+        },
+        "twin": {
+          "atypical": {
+            "acc": 0.05,
+            "hi": 0.09,
+            "lo": 0.01,
+            "n_prompts": 25
+          },
+          "typical": {
+            "acc": 0.13,
+            "hi": 0.21,
+            "lo": 0.06,
+            "n_prompts": 25
+          }
+        }
+      },
+      "counting": {
+        "N": {
+          "2": {
+            "acc": 0.49,
+            "hi": 0.59,
+            "lo": 0.39,
+            "n_prompts": 25
+          },
+          "3": {
+            "acc": 0.25,
+            "hi": 0.35,
+            "lo": 0.15,
+            "n_prompts": 25
+          },
+          "4": {
+            "acc": 0.08,
+            "hi": 0.15,
+            "lo": 0.02,
+            "n_prompts": 25
+          },
+          "5": {
+            "acc": 0.04,
+            "hi": 0.09,
+            "lo": 0.0,
+            "n_prompts": 25
+          }
+        },
+        "level": {
+          "easy": {
+            "acc": 0.37,
+            "hi": 0.445,
+            "lo": 0.295,
+            "n_prompts": 50
+          },
+          "hard": {
+            "acc": 0.06,
+            "hi": 0.105,
+            "lo": 0.025,
+            "n_prompts": 50
+          }
+        }
+      },
+      "spatial": {
+        "axis": {
+          "horizontal": {
+            "acc": 0.025,
+            "hi": 0.05,
+            "lo": 0.005,
+            "n_prompts": 50
+          },
+          "vertical": {
+            "acc": 0.115,
+            "hi": 0.175,
+            "lo": 0.06,
+            "n_prompts": 50
+          }
+        }
+      }
+    },
+    "sdxl": {
+      "colour": {
+        "set": {
+          "neutral": {
+            "acc": 0.36,
+            "hi": 0.5,
+            "lo": 0.24,
+            "n_prompts": 50
+          },
+          "prior_conflict": {
+            "acc": 0.1,
+            "hi": 0.2,
+            "lo": 0.02,
+            "n_prompts": 50
+          }
+        },
+        "twin": {
+          "atypical": {
+            "acc": 0.12,
+            "hi": 0.24,
+            "lo": 0.0,
+            "n_prompts": 25
+          },
+          "typical": {
+            "acc": 0.08,
+            "hi": 0.2,
+            "lo": 0.0,
+            "n_prompts": 25
+          }
+        }
+      },
+      "counting": {
+        "N": {
+          "2": {
+            "acc": 0.6,
+            "hi": 0.8,
+            "lo": 0.4,
+            "n_prompts": 25
+          },
+          "3": {
+            "acc": 0.4,
+            "hi": 0.6,
+            "lo": 0.24,
+            "n_prompts": 25
+          },
+          "4": {
+            "acc": 0.08,
+            "hi": 0.2,
+            "lo": 0.0,
+            "n_prompts": 25
+          },
+          "5": {
+            "acc": 0.24,
+            "hi": 0.4,
+            "lo": 0.08,
+            "n_prompts": 25
+          }
+        },
+        "level": {
+          "easy": {
+            "acc": 0.5,
+            "hi": 0.64,
+            "lo": 0.36,
+            "n_prompts": 50
+          },
+          "hard": {
+            "acc": 0.16,
+            "hi": 0.26,
+            "lo": 0.06,
+            "n_prompts": 50
+          }
+        }
+      },
+      "spatial": {
+        "axis": {
+          "horizontal": {
+            "acc": 0.2,
+            "hi": 0.32,
+            "lo": 0.1,
+            "n_prompts": 50
+          },
+          "vertical": {
+            "acc": 0.26,
+            "hi": 0.38,
+            "lo": 0.14,
+            "n_prompts": 50
+          }
+        }
+      }
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "call": "supported",
+      "detail": {
+        "colour": "supported",
+        "spatial": "supported"
+      },
+      "statement": "SDXL > SD-1.5 on colour binding and spatial relations"
+    },
+    "H2": {
+      "call": "inconclusive",
+      "detail": {
+        "colour": "inconclusive",
+        "spatial": "inconclusive"
+      },
+      "statement": "SDXL's counting gain is smaller than its gain on either other skill"
+    },
+    "H3": {
+      "call": "inconclusive",
+      "detail": {
+        "sd15": {
+          "acc_by_N": {
+            "2": 0.49,
+            "3": 0.25,
+            "4": 0.08,
+            "5": 0.04
+          },
+          "call": "supported"
+        },
+        "sdxl": {
+          "acc_by_N": {
+            "2": 0.6,
+            "3": 0.4,
+            "4": 0.08,
+            "5": 0.24
+          },
+          "call": "inconclusive"
+        }
+      },
+      "statement": "Counting accuracy is non-increasing in N for both models"
+    },
+    "H4": {
+      "call": "inconclusive",
+      "detail": {
+        "sd15": {
+          "call": "supported",
+          "hi": 0.15,
+          "lo": 0.01,
+          "typical_minus_atypical": 0.08
+        },
+        "sdxl": {
+          "call": "inconclusive",
+          "hi": 0.08,
+          "lo": -0.16,
+          "typical_minus_atypical": -0.04
+        }
+      },
+      "statement": "Atypical-colour twins score below typical twins within prior-conflict pairs"
+    },
+    "H5": {
+      "call": "pending human validation (python -m compbench.human analyse)",
+      "statement": "Verifier kappa >= 0.60 on every skill, colour binding lowest"
+    }
+  },
+  "models": [
+    "sd15",
+    "sdxl"
+  ],
+  "paired": {
+    "colour": {
+      "call": "SDXL better",
+      "delta": 0.15,
+      "hi": 0.2325624999999991,
+      "holm_p": 0.001073841227882514,
+      "lo": 0.07,
+      "n_prompts": 100,
+      "skill": "colour",
+      "wilcoxon_p": 0.000536920613941257
+    },
+    "counting": {
+      "call": "SDXL better",
+      "delta": 0.115,
+      "hi": 0.21,
+      "holm_p": 0.01429659804437933,
+      "lo": 0.0225,
+      "n_prompts": 100,
+      "skill": "counting",
+      "wilcoxon_p": 0.01429659804437933
+    },
+    "spatial": {
+      "call": "SDXL better",
+      "delta": 0.16,
+      "hi": 0.24,
+      "holm_p": 0.0004812929719063099,
+      "lo": 0.085,
+      "n_prompts": 100,
+      "skill": "spatial",
+      "wilcoxon_p": 0.00016043099063543664
+    }
+  },
+  "skills": {
+    "sd15": {
+      "colour": {
+        "blocked": 3,
+        "coverage": 0.615,
+        "fail_types": {
+          "leakage": 77,
+          "missing_object": 154,
+          "swap": 21,
+          "wrong_colour": 70
+        },
+        "n_images": 400,
+        "n_prompts": 100,
+        "pass_at_4": 0.27,
+        "per_seed": {
+          "0": 0.07,
+          "1": 0.09,
+          "2": 0.08,
+          "3": 0.08
+        },
+        "prompt_success": 0.05,
+        "strict_acc": 0.08,
+        "strict_hi": 0.1075,
+        "strict_lo": 0.0525,
+        "uncertain_rate": 0.115,
+        "upper_bound": 0.195,
+        "upper_hi": 0.2375,
+        "upper_lo": 0.1525
+      },
+      "counting": {
+        "blocked": 1,
+        "coverage": 1.0,
+        "mean_signed_count_error": -1.2975,
+        "n_images": 400,
+        "n_prompts": 100,
+        "over_count_rate": 0.0625,
+        "pass_at_4": 0.46,
+        "per_seed": {
+          "0": 0.16,
+          "1": 0.17,
+          "2": 0.34,
+          "3": 0.19
+        },
+        "prompt_success": 0.28,
+        "strict_acc": 0.215,
+        "strict_hi": 0.2675624999999991,
+        "strict_lo": 0.1625,
+        "uncertain_rate": 0.1525,
+        "under_count_rate": 0.7025,
+        "upper_bound": 0.3675,
+        "upper_hi": 0.4275,
+        "upper_lo": 0.31
+      },
+      "overall": 0.12166666666666666,
+      "spatial": {
+        "blocked": 6,
+        "coverage": 0.3825,
+        "n_images": 400,
+        "n_prompts": 100,
+        "pass_at_4": 0.2,
+        "per_seed": {
+          "0": 0.07,
+          "1": 0.09,
+          "2": 0.05,
+          "3": 0.07
+        },
+        "prompt_success": 0.06,
+        "strict_acc": 0.07,
+        "strict_hi": 0.105,
+        "strict_lo": 0.04,
+        "uncertain_rate": 0.235,
+        "upper_bound": 0.305,
+        "upper_hi": 0.3725,
+        "upper_lo": 0.24
+      }
+    },
+    "sdxl": {
+      "colour": {
+        "blocked": 0,
+        "coverage": 0.96,
+        "fail_types": {
+          "leakage": 17,
+          "missing_object": 4,
+          "swap": 13,
+          "wrong_colour": 21
+        },
+        "n_images": 100,
+        "n_prompts": 100,
+        "pass_at_4": 0.23,
+        "per_seed": {
+          "1": 0.23
+        },
+        "prompt_success": 0.23,
+        "strict_acc": 0.23,
+        "strict_hi": 0.31024999999999636,
+        "strict_lo": 0.15,
+        "uncertain_rate": 0.22,
+        "upper_bound": 0.45,
+        "upper_hi": 0.55,
+        "upper_lo": 0.35
+      },
+      "counting": {
+        "blocked": 0,
+        "coverage": 1.0,
+        "mean_signed_count_error": -0.24,
+        "n_images": 100,
+        "n_prompts": 100,
+        "over_count_rate": 0.26,
+        "pass_at_4": 0.33,
+        "per_seed": {
+          "1": 0.33
+        },
+        "prompt_success": 0.33,
+        "strict_acc": 0.33,
+        "strict_hi": 0.42,
+        "strict_lo": 0.24,
+        "uncertain_rate": 0.11,
+        "under_count_rate": 0.39,
+        "upper_bound": 0.44,
+        "upper_hi": 0.54,
+        "upper_lo": 0.34
+      },
+      "overall": 0.26333333333333336,
+      "spatial": {
+        "blocked": 0,
+        "coverage": 0.76,
+        "n_images": 100,
+        "n_prompts": 100,
+        "pass_at_4": 0.23,
+        "per_seed": {
+          "1": 0.23
+        },
+        "prompt_success": 0.23,
+        "strict_acc": 0.23,
+        "strict_hi": 0.32,
+        "strict_lo": 0.15,
+        "uncertain_rate": 0.35,
+        "upper_bound": 0.58,
+        "upper_hi": 0.68,
+        "upper_lo": 0.48
+      }
+    }
+  },
+  "split": "test"
+}

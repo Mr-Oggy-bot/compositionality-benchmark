@@ -1,0 +1,101 @@
+uid,model,skill,image_id,prompt_id,prompt,verifier,cell_N,cell_n,ht_weight
+sd15:col_044_s3,sd15,colour,col_044_s3,col_044,a photo of a white chair and an orange suitcase,fail,322,7,46.0
+sd15:cnt_045_s3,sd15,counting,cnt_045_s3,cnt_045,a photo of two cups,fail,253,7,36.142857142857146
+sdxl:spa_016_s1,sdxl,spatial,spa_016_s1,spa_016,a photo of a horse below a cow,fail,42,6,7.0
+sd15:col_056_s3,sd15,colour,col_056_s3,col_056,a photo of a red banana and a yellow cup,pass,32,7,4.571428571428571
+sd15:cnt_060_s2,sd15,counting,cnt_060_s2,cnt_060,a photo of five elephants,fail,253,7,36.142857142857146
+sdxl:spa_081_s1,sdxl,spatial,spa_081_s1,spa_081,a photo of a teddy bear left of a book,uncertain,35,3,11.666666666666666
+sdxl:cnt_082_s1,sdxl,counting,cnt_082_s1,cnt_082,a photo of three teddy bears,pass,33,7,4.714285714285714
+sdxl:col_039_s1,sdxl,colour,col_039_s1,col_039,a photo of a red vase and a white book,pass,23,7,3.2857142857142856
+sd15:spa_067_s3,sd15,spatial,spa_067_s3,spa_067,a photo of a clock above a vase,fail,278,7,39.714285714285715
+sd15:cnt_078_s1,sd15,counting,cnt_078_s1,cnt_078,a photo of three suitcases,pass,86,7,12.285714285714286
+sd15:cnt_051_s2,sd15,counting,cnt_051_s2,cnt_051,a photo of four dogs,uncertain,61,3,20.333333333333332
+sd15:col_002_s1,sd15,colour,col_002_s1,col_002,a photo of an orange suitcase and a black backpack,fail,322,7,46.0
+sd15:col_098_s2,sd15,colour,col_098_s2,col_098,a photo of a white bowl and a purple sheep,fail,322,7,46.0
+sdxl:cnt_052_s1,sdxl,counting,cnt_052_s1,cnt_052,a photo of five dogs,fail,56,7,8.0
+sdxl:col_071_s1,sdxl,colour,col_071_s1,col_071,a photo of an orange carrot and a blue umbrella,fail,55,6,9.166666666666666
+sd15:col_063_s3,sd15,colour,col_063_s3,col_063,a photo of a green broccoli and a red vase,uncertain,46,3,15.333333333333334
+sd15:col_071_s3,sd15,colour,col_071_s3,col_071,a photo of an orange carrot and a blue umbrella,fail,322,7,46.0
+sd15:spa_100_s1,sd15,spatial,spa_100_s1,spa_100,a photo of a cow below a bird,fail,278,7,39.714285714285715
+sd15:cnt_063_s0,sd15,counting,cnt_063_s0,cnt_063,a photo of four horses,fail,253,7,36.142857142857146
+sd15:spa_087_s0,sd15,spatial,spa_087_s0,spa_087,a photo of a bottle above an apple,pass,28,7,4.0
+sdxl:spa_096_s1,sdxl,spatial,spa_096_s1,spa_096,a photo of a backpack below an umbrella,pass,23,7,3.2857142857142856
+sd15:cnt_066_s1,sd15,counting,cnt_066_s1,cnt_066,a photo of three laptops,uncertain,61,3,20.333333333333332
+sdxl:spa_085_s1,sdxl,spatial,spa_085_s1,spa_085,a photo of a bottle left of an apple,pass,23,7,3.2857142857142856
+sdxl:col_004_s1,sdxl,colour,col_004_s1,col_004,a photo of a red cup and an orange suitcase,fail,55,6,9.166666666666666
+sd15:col_094_s1,sd15,colour,col_094_s1,col_094,a photo of a red sheep and a white vase,pass,32,7,4.571428571428571
+sdxl:col_029_s1,sdxl,colour,col_029_s1,col_029,a photo of a black cup and a white couch,uncertain,22,3,7.333333333333333
+sdxl:col_046_s1,sdxl,colour,col_046_s1,col_046,a photo of a yellow chair and a purple backpack,pass,23,7,3.2857142857142856
+sd15:spa_047_s3,sd15,spatial,spa_047_s3,spa_047,a photo of an umbrella above a suitcase,pass,28,7,4.0
+sdxl:col_067_s1,sdxl,colour,col_067_s1,col_067,a photo of a white umbrella and a green broccoli,fail,55,6,9.166666666666666
+sdxl:col_052_s1,sdxl,colour,col_052_s1,col_052,a photo of a blue banana and a yellow chair,pass,23,7,3.2857142857142856
+sd15:spa_053_s1,sd15,spatial,spa_053_s1,spa_053,a photo of a cat left of a chair,pass,28,7,4.0
+sdxl:col_088_s1,sdxl,colour,col_088_s1,col_088,a photo of a black apple and a red suitcase,fail,55,6,9.166666666666666
+sd15:col_083_s1,sd15,colour,col_083_s1,col_083,a photo of a purple chair and a red apple,pass,32,7,4.571428571428571
+sd15:spa_031_s3,sd15,spatial,spa_031_s3,spa_031,a photo of an apple above a banana,uncertain,94,3,31.333333333333332
+sdxl:cnt_005_s1,sdxl,counting,cnt_005_s1,cnt_005,a photo of two backpacks,pass,33,7,4.714285714285714
+sd15:col_037_s0,sd15,colour,col_037_s0,col_037,a photo of a green car and a purple vase,pass,32,7,4.571428571428571
+sdxl:cnt_014_s1,sdxl,counting,cnt_014_s1,cnt_014,a photo of three books,fail,56,7,8.0
+sd15:spa_047_s0,sd15,spatial,spa_047_s0,spa_047,a photo of an umbrella above a suitcase,fail,278,7,39.714285714285715
+sd15:cnt_077_s3,sd15,counting,cnt_077_s3,cnt_077,a photo of two suitcases,pass,86,7,12.285714285714286
+sd15:spa_013_s3,sd15,spatial,spa_013_s3,spa_013,a photo of a horse left of a cow,fail,278,7,39.714285714285715
+sd15:cnt_094_s0,sd15,counting,cnt_094_s0,cnt_094,a photo of three wine glasses,fail,253,7,36.142857142857146
+sd15:cnt_081_s1,sd15,counting,cnt_081_s1,cnt_081,a photo of two teddy bears,uncertain,61,3,20.333333333333332
+sdxl:col_023_s1,sdxl,colour,col_023_s1,col_023,a photo of a black bowl and a green book,pass,23,7,3.2857142857142856
+sd15:spa_096_s1,sd15,spatial,spa_096_s1,spa_096,a photo of a backpack below an umbrella,pass,28,7,4.0
+sd15:spa_082_s0,sd15,spatial,spa_082_s0,spa_082,a photo of a teddy bear right of a book,uncertain,94,3,31.333333333333332
+sdxl:spa_077_s1,sdxl,spatial,spa_077_s1,spa_077,a photo of a zebra left of an elephant,fail,42,6,7.0
+sdxl:col_097_s1,sdxl,colour,col_097_s1,col_097,a photo of a purple bowl and a white sheep,pass,23,7,3.2857142857142856
+sdxl:spa_057_s1,sdxl,spatial,spa_057_s1,spa_057,a photo of a dog left of a car,uncertain,35,3,11.666666666666666
+sd15:spa_094_s1,sd15,spatial,spa_094_s1,spa_094,a photo of a backpack right of an umbrella,uncertain,94,3,31.333333333333332
+sd15:cnt_017_s1,sd15,counting,cnt_017_s1,cnt_017,a photo of two bottles,pass,86,7,12.285714285714286
+sd15:cnt_017_s3,sd15,counting,cnt_017_s3,cnt_017,a photo of two bottles,pass,86,7,12.285714285714286
+sd15:col_014_s1,sd15,colour,col_014_s1,col_014,a photo of a red vase and a blue backpack,fail,322,7,46.0
+sd15:cnt_067_s3,sd15,counting,cnt_067_s3,cnt_067,a photo of four laptops,fail,253,7,36.142857142857146
+sd15:col_016_s1,sd15,colour,col_016_s1,col_016,a photo of a purple vase and a blue couch,fail,322,7,46.0
+sdxl:col_047_s1,sdxl,colour,col_047_s1,col_047,a photo of a black chair and a blue bowl,pass,23,7,3.2857142857142856
+sd15:spa_088_s0,sd15,spatial,spa_088_s0,spa_088,a photo of a bottle below an apple,fail,278,7,39.714285714285715
+sdxl:spa_079_s1,sdxl,spatial,spa_079_s1,spa_079,a photo of a zebra above an elephant,pass,23,7,3.2857142857142856
+sd15:cnt_026_s2,sd15,counting,cnt_026_s2,cnt_026,a photo of three cars,pass,86,7,12.285714285714286
+sdxl:spa_087_s1,sdxl,spatial,spa_087_s1,spa_087,a photo of a bottle above an apple,pass,23,7,3.2857142857142856
+sd15:col_094_s2,sd15,colour,col_094_s2,col_094,a photo of a red sheep and a white vase,uncertain,46,3,15.333333333333334
+sdxl:cnt_047_s1,sdxl,counting,cnt_047_s1,cnt_047,a photo of four cups,uncertain,11,3,3.6666666666666665
+sd15:col_099_s0,sd15,colour,col_099_s0,col_099,a photo of a yellow umbrella and a white sheep,pass,32,7,4.571428571428571
+sd15:spa_012_s0,sd15,spatial,spa_012_s0,spa_012,a photo of a cup below a bottle,fail,278,7,39.714285714285715
+sd15:cnt_065_s3,sd15,counting,cnt_065_s3,cnt_065,a photo of two laptops,fail,253,7,36.142857142857146
+sdxl:spa_051_s1,sdxl,spatial,spa_051_s1,spa_051,a photo of a donut above a wine glass,uncertain,35,3,11.666666666666666
+sdxl:cnt_065_s1,sdxl,counting,cnt_065_s1,cnt_065,a photo of two laptops,pass,33,7,4.714285714285714
+sd15:col_005_s1,sd15,colour,col_005_s1,col_005,a photo of a blue umbrella and a white bowl,pass,32,7,4.571428571428571
+sdxl:cnt_045_s1,sdxl,counting,cnt_045_s1,cnt_045,a photo of two cups,pass,33,7,4.714285714285714
+sdxl:col_020_s1,sdxl,colour,col_020_s1,col_020,a photo of a purple car and a black backpack,uncertain,22,3,7.333333333333333
+sdxl:col_031_s1,sdxl,colour,col_031_s1,col_031,a photo of an orange cup and a yellow chair,fail,55,6,9.166666666666666
+sdxl:cnt_085_s1,sdxl,counting,cnt_085_s1,cnt_085,a photo of two umbrellas,pass,33,7,4.714285714285714
+sd15:cnt_080_s3,sd15,counting,cnt_080_s3,cnt_080,a photo of five suitcases,fail,253,7,36.142857142857146
+sdxl:spa_067_s1,sdxl,spatial,spa_067_s1,spa_067,a photo of a clock above a vase,pass,23,7,3.2857142857142856
+sd15:spa_071_s3,sd15,spatial,spa_071_s3,spa_071,a photo of a laptop above a cup,pass,28,7,4.0
+sdxl:spa_078_s1,sdxl,spatial,spa_078_s1,spa_078,a photo of a zebra right of an elephant,fail,42,6,7.0
+sdxl:spa_034_s1,sdxl,spatial,spa_034_s1,spa_034,a photo of a vase right of a bowl,fail,42,6,7.0
+sdxl:col_040_s1,sdxl,colour,col_040_s1,col_040,a photo of a white vase and a red book,pass,23,7,3.2857142857142856
+sdxl:spa_037_s1,sdxl,spatial,spa_037_s1,spa_037,a photo of a sheep left of an elephant,fail,42,6,7.0
+sdxl:cnt_060_s1,sdxl,counting,cnt_060_s1,cnt_060,a photo of five elephants,fail,56,7,8.0
+sdxl:cnt_046_s1,sdxl,counting,cnt_046_s1,cnt_046,a photo of three cups,uncertain,11,3,3.6666666666666665
+sdxl:cnt_009_s1,sdxl,counting,cnt_009_s1,cnt_009,a photo of two birds,fail,56,7,8.0
+sdxl:spa_012_s1,sdxl,spatial,spa_012_s1,spa_012,a photo of a cup below a bottle,pass,23,7,3.2857142857142856
+sd15:col_049_s1,sd15,colour,col_049_s1,col_049,a photo of a red car and a yellow couch,uncertain,46,3,15.333333333333334
+sdxl:spa_089_s1,sdxl,spatial,spa_089_s1,spa_089,a photo of a motorcycle left of a dog,fail,42,6,7.0
+sd15:spa_046_s2,sd15,spatial,spa_046_s2,spa_046,a photo of an umbrella right of a suitcase,fail,278,7,39.714285714285715
+sdxl:cnt_067_s1,sdxl,counting,cnt_067_s1,cnt_067,a photo of four laptops,fail,56,7,8.0
+sdxl:cnt_074_s1,sdxl,counting,cnt_074_s1,cnt_074,a photo of three sheep,uncertain,11,3,3.6666666666666665
+sdxl:cnt_054_s1,sdxl,counting,cnt_054_s1,cnt_054,a photo of three donuts,fail,56,7,8.0
+sdxl:col_092_s1,sdxl,colour,col_092_s1,col_092,a photo of a white couch and a blue sheep,fail,55,6,9.166666666666666
+sdxl:col_076_s1,sdxl,colour,col_076_s1,col_076,a photo of a white carrot and an orange couch,uncertain,22,3,7.333333333333333
+sd15:col_098_s1,sd15,colour,col_098_s1,col_098,a photo of a white bowl and a purple sheep,pass,32,7,4.571428571428571
+sd15:cnt_093_s2,sd15,counting,cnt_093_s2,cnt_093,a photo of two wine glasses,pass,86,7,12.285714285714286
+sd15:cnt_037_s3,sd15,counting,cnt_037_s3,cnt_037,a photo of two clocks,pass,86,7,12.285714285714286
+sd15:spa_043_s0,sd15,spatial,spa_043_s0,spa_043,a photo of a teddy bear above a backpack,pass,28,7,4.0
+sd15:spa_052_s1,sd15,spatial,spa_052_s1,spa_052,a photo of a donut below a wine glass,pass,28,7,4.0
+sd15:col_012_s0,sd15,colour,col_012_s0,col_012,a photo of a yellow car and a green book,fail,322,7,46.0
+sdxl:cnt_036_s1,sdxl,counting,cnt_036_s1,cnt_036,a photo of five chairs,pass,33,7,4.714285714285714
+sdxl:cnt_058_s1,sdxl,counting,cnt_058_s1,cnt_058,a photo of three elephants,pass,33,7,4.714285714285714
+sdxl:cnt_070_s1,sdxl,counting,cnt_070_s1,cnt_070,a photo of three motorcycles,fail,56,7,8.0
+sdxl:spa_017_s1,sdxl,spatial,spa_017_s1,spa_017,a photo of a book left of a laptop,pass,23,7,3.2857142857142856

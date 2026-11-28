@@ -1,0 +1,30 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "steps": 50,
+  "dtype": "float16",
+  "negative_prompt": null,
+  "models": {
+    "sd15": {
+      "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "pipeline": "StableDiffusionPipeline",
+      "resolution": 512,
+      "guidance": 7.5,
+      "safety_checker": true
+    },
+    "sdxl": {
+      "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "pipeline": "StableDiffusionXLPipeline",
+      "resolution": 1024,
+      "guidance": 5.0,
+      "refiner": false
+    }
+  },
+  "_note": "Revisions pinned to Hugging Face commit hashes on 2026-11-28; generate.py logs them per image."
+}

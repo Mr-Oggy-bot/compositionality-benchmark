@@ -1,0 +1,15 @@
+# CPU stages (verify, score, controls, human, figures, tests)
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.3
+pillow>=10
+matplotlib>=3.8
+
+# GPU stages (generate, detect, coco_check detect). Install torch from https://pytorch.org
+# with the CUDA build matching your driver, e.g.:
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+torch>=2.2
+diffusers>=0.27
+transformers>=4.40
+accelerate>=0.30
+safetensors>=0.4

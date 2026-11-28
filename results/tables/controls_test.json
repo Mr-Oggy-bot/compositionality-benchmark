@@ -1,0 +1,621 @@
+{
+  "mirror": {
+    "sd15": {
+      "checked": 800,
+      "double_passes": 0,
+      "examples": [],
+      "passed": true
+    },
+    "sdxl": {
+      "checked": 200,
+      "double_passes": 0,
+      "examples": [],
+      "passed": true
+    }
+  },
+  "real_image": {
+    "by_skill": {
+      "counting": 0.5666666666666667,
+      "spatial": 0.9333333333333333
+    },
+    "match_rate": 0.75,
+    "n": 60,
+    "passed": false,
+    "rows": [
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_00",
+        "reason": "counted 1 (up to 2) car, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_01",
+        "reason": "counted 1 (up to 2) giraffe, requested 4",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_02",
+        "reason": "3 confident bottle boxes, as requested",
+        "skill": "counting",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_03",
+        "reason": "counted 1 (up to 1) bowl, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_04",
+        "reason": "counted 1 (up to 1) dog, requested 2",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_05",
+        "reason": "counted 1 (up to 2) couch, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_06",
+        "reason": "1 confident + 1 borderline boxes; requested 2",
+        "skill": "counting",
+        "verdict": "uncertain"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_07",
+        "reason": "counted 1 (up to 1) motorcycle, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_08",
+        "reason": "counted 1 (up to 1) couch, requested 2",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_09",
+        "reason": "counted 1 (up to 2) cell phone, requested 4",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_10",
+        "reason": "counted 1 (up to 1) teddy bear, requested 2",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_11",
+        "reason": "counted 2 (up to 2) tv, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_12",
+        "reason": "1 confident + 1 borderline boxes; requested 2",
+        "skill": "counting",
+        "verdict": "uncertain"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_13",
+        "reason": "counted 1 (up to 1) umbrella, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_14",
+        "reason": "2 confident zebra boxes, as requested",
+        "skill": "counting",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_15",
+        "reason": "counted 1 (up to 1) sandwich, requested 5",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_16",
+        "reason": "counted 1 (up to 1) tv, requested 2",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_17",
+        "reason": "counted 1 (up to 2) tv, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_18",
+        "reason": "counted 1 (up to 1) truck, requested 2",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_19",
+        "reason": "counted 1 (up to 1) car, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_20",
+        "reason": "2 confident + 1 borderline boxes; requested 2",
+        "skill": "counting",
+        "verdict": "uncertain"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_21",
+        "reason": "counted 2 (up to 2) couch, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_22",
+        "reason": "counted 1 (up to 1) bus, requested 2",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_23",
+        "reason": "counted 1 (up to 1) teddy bear, requested 5",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_24",
+        "reason": "counted 1 (up to 1) elephant, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_25",
+        "reason": "counted 1 (up to 1) motorcycle, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_26",
+        "reason": "counted 1 (up to 1) bottle, requested 2",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_27",
+        "reason": "counted 2 (up to 2) horse, requested 3",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_28",
+        "reason": "counted 1 (up to 1) chair, requested 2",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_29",
+        "reason": "counted 1 (up to 1) cup, requested 4",
+        "skill": "counting",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_30",
+        "reason": "couch is left of dining table",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_31",
+        "reason": "not detected: chair (its box was claimed by the other object)",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_32",
+        "reason": "car is left of bus",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_33",
+        "reason": "keyboard is above sandwich",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_34",
+        "reason": "bottle is above bowl",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_35",
+        "reason": "car is above motorcycle",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_36",
+        "reason": "not detected: oven",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_37",
+        "reason": "dining table is left of carrot",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_38",
+        "reason": "umbrella is above chair",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_39",
+        "reason": "bottle is left of dining table",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_40",
+        "reason": "dining table is left of fork",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_41",
+        "reason": "bus is left of backpack",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_42",
+        "reason": "dining table is above bowl",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_43",
+        "reason": "cat is above bed",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_44",
+        "reason": "dog is above bowl",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_45",
+        "reason": "couch is above cat",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_46",
+        "reason": "tv is above vase",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_47",
+        "reason": "not detected: bed",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": false,
+        "prompt_id": "coco_48",
+        "reason": "not detected: toilet",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_49",
+        "reason": "bottle is above dining table",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_50",
+        "reason": "tv is above cat",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_51",
+        "reason": "dining table is left of chair",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_52",
+        "reason": "bottle is above keyboard",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_53",
+        "reason": "chair is left of dining table",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_54",
+        "reason": "train is above bicycle",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_55",
+        "reason": "car is above cell phone",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_56",
+        "reason": "cake is above dining table",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_57",
+        "reason": "vase is above dining table",
+        "skill": "spatial",
+        "verdict": "fail"
+      },
+      {
+        "expected": "pass",
+        "match": true,
+        "prompt_id": "coco_58",
+        "reason": "bicycle is left of train",
+        "skill": "spatial",
+        "verdict": "pass"
+      },
+      {
+        "expected": "fail",
+        "match": true,
+        "prompt_id": "coco_59",
+        "reason": "sink is above dining table",
+        "skill": "spatial",
+        "verdict": "fail"
+      }
+    ],
+    "uncertain": 3
+  },
+  "seed_spread": {
+    "colour": {
+      "gap": 0.15000000000000002,
+      "max_spread": 0.01999999999999999,
+      "sd15": {
+        "mean": 0.08,
+        "per_seed": {
+          "0": 0.07,
+          "1": 0.09,
+          "2": 0.08,
+          "3": 0.08
+        },
+        "spread": 0.01999999999999999
+      },
+      "sdxl": {
+        "mean": 0.23,
+        "per_seed": {
+          "1": 0.23
+        },
+        "spread": 0.0
+      },
+      "status": "resolved"
+    },
+    "counting": {
+      "gap": 0.11500000000000002,
+      "max_spread": 0.18000000000000002,
+      "sd15": {
+        "mean": 0.215,
+        "per_seed": {
+          "0": 0.16,
+          "1": 0.17,
+          "2": 0.34,
+          "3": 0.19
+        },
+        "spread": 0.18000000000000002
+      },
+      "sdxl": {
+        "mean": 0.33,
+        "per_seed": {
+          "1": 0.33
+        },
+        "spread": 0.0
+      },
+      "status": "unresolved (seed spread exceeds model gap)"
+    },
+    "spatial": {
+      "gap": 0.16,
+      "max_spread": 0.039999999999999994,
+      "sd15": {
+        "mean": 0.07,
+        "per_seed": {
+          "0": 0.07,
+          "1": 0.09,
+          "2": 0.05,
+          "3": 0.07
+        },
+        "spread": 0.039999999999999994
+      },
+      "sdxl": {
+        "mean": 0.23,
+        "per_seed": {
+          "1": 0.23
+        },
+        "spread": 0.0
+      },
+      "status": "resolved"
+    }
+  },
+  "shuffle": {
+    "sd15": {
+      "colour": {
+        "applicable": false,
+        "passed": null,
+        "shuffled_acc": 0.0,
+        "true_acc": 0.08
+      },
+      "counting": {
+        "applicable": true,
+        "passed": true,
+        "shuffled_acc": 0.0475,
+        "true_acc": 0.215
+      },
+      "passed": true,
+      "spatial": {
+        "applicable": false,
+        "passed": null,
+        "shuffled_acc": 0.015,
+        "true_acc": 0.07
+      }
+    },
+    "sdxl": {
+      "colour": {
+        "applicable": true,
+        "passed": true,
+        "shuffled_acc": 0.0,
+        "true_acc": 0.23
+      },
+      "counting": {
+        "applicable": true,
+        "passed": true,
+        "shuffled_acc": 0.05,
+        "true_acc": 0.33
+      },
+      "passed": true,
+      "spatial": {
+        "applicable": true,
+        "passed": true,
+        "shuffled_acc": 0.1,
+        "true_acc": 0.23
+      }
+    }
+  },
+  "split": "test"
+}

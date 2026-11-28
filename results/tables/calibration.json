@@ -1,0 +1,42 @@
+{
+  "config_hash": "cf742f1e40a9a1a1",
+  "n_dev_images": 240,
+  "n_labelled": 240,
+  "skills": {
+    "colour": {
+      "best_kappa_clip": 0.6674364896073902,
+      "best_kappa_hsv": 0.6388261851015801,
+      "chosen": {
+        "fail_share": 0.25,
+        "pass_share": 0.4,
+        "tau_high": 0.5,
+        "tau_low": 0.2
+      },
+      "kappa_dev": 0.6674364896073902,
+      "kappa_dev_start_values": 0.6114790286975719,
+      "n": 80,
+      "reader": "clip"
+    },
+    "counting": {
+      "chosen": {
+        "tau_high": 0.3,
+        "tau_low": 0.25
+      },
+      "kappa_dev": 0.33937133724027707,
+      "kappa_dev_start_values": 0.1463697517977267,
+      "n": 80,
+      "reader": null
+    },
+    "spatial": {
+      "chosen": {
+        "margin_c": 0.15,
+        "tau_high": 0.35,
+        "tau_low": 0.35
+      },
+      "kappa_dev": 0.7681159420289855,
+      "kappa_dev_start_values": 0.6559961777353082,
+      "n": 80,
+      "reader": null
+    }
+  }
+}

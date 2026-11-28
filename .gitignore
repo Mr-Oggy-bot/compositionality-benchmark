@@ -1,0 +1,44 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+.kaggle/
+kaggle.json
+*.pem
+*.key
+.vscode/
+.idea/
+
+# Large generated images, detection caches, and notebook transfer archives
+/data/images/
+/data/detections/
+/data/coco_check/*
+!/data/coco_check/items.jsonl
+/kaggle/*.zip
+/logs/
+
+# LaTeX build products (keep sources and the Overleaf upload bundle)
+/report/*.aux
+/report/*.bbl
+/report/*.blg
+/report/*.fdb_latexmk
+/report/*.fls
+/report/*.log
+/report/*.out
+/report/*.synctex.gz
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

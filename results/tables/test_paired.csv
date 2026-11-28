@@ -1,0 +1,4 @@
+skill,n_prompts,delta,lo,hi,wilcoxon_p,holm_p,call
+counting,100,0.1150,0.0225,0.2100,0.0143,0.0143,SDXL better
+colour,100,0.1500,0.0700,0.2326,0.0005,0.0011,SDXL better
+spatial,100,0.1600,0.0850,0.2400,0.0002,0.0005,SDXL better
