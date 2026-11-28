@@ -1,0 +1,41 @@
+{
+  "release_tag": "data-v1",
+  "repository": "Mr-Oggy-bot/compositionality-benchmark",
+  "extraction_directory": "repository root",
+  "archives": [
+    {
+      "name": "images.zip",
+      "file_count": 1957,
+      "uncompressed_bytes": 1437064425,
+      "bytes": 1436109168,
+      "sha256": "a0c1c43d1cd037d326cd1222adf5d8082f28aca520f050e235da57b85429c59d",
+      "directories": [
+        "data/images",
+        "data/coco_check"
+      ],
+      "download_url": "https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/images.zip"
+    },
+    {
+      "name": "detection-caches.zip",
+      "file_count": 5,
+      "uncompressed_bytes": 131515476,
+      "bytes": 39811936,
+      "sha256": "5f0a7f3325be7ecb59c6b57d47d8b8e46c6944c6d16b684766be239318b9822b",
+      "directories": [
+        "data/detections"
+      ],
+      "download_url": "https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip"
+    },
+    {
+      "name": "logs.zip",
+      "file_count": 9,
+      "uncompressed_bytes": 210016,
+      "bytes": 24004,
+      "sha256": "275dbf0f9965044ea754a068b64ca9527e6963d0ea88cffaae215c961759e9f6",
+      "directories": [
+        "logs"
+      ],
+      "download_url": "https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/logs.zip"
+    }
+  ]
+}

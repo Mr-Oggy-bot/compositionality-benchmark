@@ -12,9 +12,43 @@ with two blind human annotators remains future work.
 The repository includes source code, frozen prompts and configurations, reference labels,
 verdicts, result tables and figures, and the LaTeX report with its Overleaf upload bundle.
 Generated image datasets, detection caches, local logs, and Kaggle transfer archives are
-excluded from Git. A fresh clone therefore needs the images and detection caches restored
-or regenerated before `bash run_all.sh` can reproduce every result. The report bundle can
-be compiled independently using the included figures and tables.
+excluded from Git. Images, caches, and logs can be downloaded separately from the data
+release below. Restore these before running the CPU pipeline on a fresh clone. The report
+bundle can be compiled independently using the included figures and tables.
+
+## Download experiment data
+
+[Experiment data v1](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/tag/data-v1)
+contains three ZIP archives and a checksum file. No Kaggle notebooks or Kaggle transfer
+archives are included in these data downloads.
+
+| Download | Contents after extraction |
+|---|---|
+| [images.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/images.zip) | `data/images/` (development and test images, generation manifests, and retained partial runs) and `data/coco_check/` (COCO check images and item list) |
+| [detection-caches.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip) | `data/detections/` (five development, test, and COCO detection caches) |
+| [logs.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/logs.zip) | `logs/` (nine pipeline execution logs) |
+| [SHA256SUMS.txt](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/SHA256SUMS.txt) | SHA-256 checksums for the three ZIP archives |
+
+The exact download sizes, file counts, and checksums are recorded in
+[`data/RELEASE_MANIFEST.json`](data/RELEASE_MANIFEST.json).
+
+From the repository root, using Git Bash or Linux:
+
+```bash
+curl --fail --location --output images.zip https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/images.zip
+curl --fail --location --output detection-caches.zip https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip
+curl --fail --location --output logs.zip https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/logs.zip
+curl --fail --location --output SHA256SUMS.txt https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/SHA256SUMS.txt
+sha256sum --check SHA256SUMS.txt
+python -m zipfile -e images.zip .
+python -m zipfile -e detection-caches.zip .
+python -m zipfile -e logs.zip .
+```
+
+Extract into the repository root so the archives restore the paths used by the code. The
+image archive includes extra and partial runs retained for provenance; the report specifies
+which runs contribute to its results. Keep the frozen configuration when reproducing the
+reported tables.
 
 ## Layout
 

@@ -27,6 +27,12 @@ kaggle.json
 !/data/coco_check/items.jsonl
 /kaggle/*.zip
 /logs/
+/.release-assets/
+/.release-work/
+/images.zip
+/detection-caches.zip
+/logs.zip
+/SHA256SUMS.txt
 
 # LaTeX build products (keep sources and the Overleaf upload bundle)
 /report/*.aux
