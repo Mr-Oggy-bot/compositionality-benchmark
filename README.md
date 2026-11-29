@@ -1,78 +1,245 @@
-# UCS532 P41: Compositionality Benchmark
+<div align="center">
+  <h1>Compositionality Benchmark</h1>
+  <p><strong>Does the image do what the prompt says?</strong></p>
+  <p>Evaluating SD-1.5 and SDXL on object counts, colour binding and spatial relations</p>
+  <p><strong>CS-UCS532 Open Challenge · Problem P41</strong><br>
+  Shrey Singh (1024030973) · Manan Gangawal (1024030966)</p>
+</div>
 
-**Shrey Singh (1024030973) and Manan Gangawal (1024030966)**
-Public repository: https://github.com/Mr-Oggy-bot/compositionality-benchmark
+[![Fresh-clone reproduction](https://github.com/Mr-Oggy-bot/compositionality-benchmark/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/Mr-Oggy-bot/compositionality-benchmark/actions/workflows/reproduce.yml)
 
-Does an image satisfy the prompt's object counts, colour bindings and spatial relations,
-and can the automatic grader be trusted? We compare pretrained SD-1.5 and SDXL using a
-balanced, frozen benchmark and a GroundingDINO/SAM verifier. No diffusion model or detector
-is trained by this project. This is an evaluation and reliability study.
+[Quick start](#quick-start) · [Results](#results) · [Ablation](#ablation) · [Reliability](#reliability-and-failure-analysis) · [Data downloads](#data-and-downloads) · [Credits](#credits)
 
-## Main result
+| Frozen test prompts | Reported test images | Compositional skills | Pretrained models |
+|:---:|:---:|:---:|:---:|
+| **300** | **1,500** | **3** | **2** |
 
-Strict accuracy counts uncertain verdicts as not passed. Intervals resample prompts, not
-individual seeds. The committed table is `results/tables/test_headline.csv`.
+An image can contain every requested object and still get the number, colours or positions
+wrong. This project builds a balanced benchmark and checks both the generators and the
+automatic grader used to score them. We implement prompt construction, verification rules,
+calibration, statistics and error analysis around pretrained models; no model weights are trained.
 
-| Model | Counting | Colour binding | Spatial relations | Overall |
-|---|---:|---:|---:|---:|
-| SD-1.5 | 0.215 | 0.080 | 0.070 | 0.122 |
-| SDXL | 0.330 | 0.230 | 0.230 | 0.263 |
-| SDXL minus SD-1.5 | +0.115 | +0.150 | +0.160 | |
+> **Main finding:** SDXL receives higher strict verifier scores on all three skills.
+> After correction using the single AI reference, **only the colour-binding advantage has
+> a confidence interval that excludes zero**. Counting and spatial rankings need stronger validation.
 
-All three paired comparisons favour SDXL after Holm correction. However, **counting is
-not reliably measurable by this verifier**: its COCO check fails. The single AI reference
-supports a robust colour ranking; corrected counting/spatial intervals contain zero.
-These are not human-validated reliability results. Negative and incomplete gates are
-reported in the report, not hidden.
+## Quick start
 
-## Dataset, subset and downloads
-
-The project generates **300 test prompts** (100 counting, 100 colour binding, 100 spatial)
-and **30 disjoint-vocabulary development prompts**. Tiny frozen prompt/annotation manifests
-are retained as benchmark definitions and experimental evidence; image datasets and caches
-are external downloads. The reported subset is:
-
-- SD-1.5 test: 300 prompts x seeds **0, 1, 2, 3** = **1,200 images**.
-- SDXL test: 300 prompts x seed **1** = **300 images**.
-- Development: 30 prompts x 4 seeds x 2 models = **240 images**.
-- Reference validation: **100 test images**, stratified by model, skill and verifier verdict.
-- Real-image control: **60 COCO val2017 images**, 30 counting and 30 spatial; exact item IDs
-  are in `data/coco_check/items.jsonl`. Original data: https://cocodataset.org/#download.
-
-[Experiment data v1](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/tag/data-v1)
-contains the downloads below. Extra/partial runs in the image release are retained for
-provenance and excluded from every reported test table. No Kaggle archive is included.
-
-| Download | Contents |
-|---|---|
-| [images.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/images.zip) | 1.34 GiB; `data/images/` and `data/coco_check/`, including generation manifests |
-| [detection-caches.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip) | 38 MiB; five cached detection files in `data/detections/` |
-| [logs.zip](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/logs.zip) | Original pipeline logs in `logs/` |
-| [SHA256SUMS.txt](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/SHA256SUMS.txt) | Archive SHA-256 checksums |
-
-Exact sizes and hashes: [`data/RELEASE_MANIFEST.json`](data/RELEASE_MANIFEST.json).
-Extract ZIPs at the repository root. No checkpoint download is needed for offline table replay.
-
-## Requirements and one-command reproduction
-
-Python 3.12 and Git Bash/Linux Bash are used for the CPU path:
+**Python 3.12 · Linux Bash or Windows Git Bash · CPU replay**
 
 ```bash
+git clone https://github.com/Mr-Oggy-bot/compositionality-benchmark.git
+cd compositionality-benchmark
 python -m pip install -r requirements-cpu.txt
 bash run_all.sh
 ```
 
-`requirements.txt` lists the full CPU/GPU pipeline dependencies. `requirements-cpu.txt`
-pins the versions used to validate offline replay. The default command works offline
-from a fresh clone: it verifies the frozen prompt/configuration hashes and expected image
-counts/seeds, rescoring the **committed per-image verdict logs**, regenerating the main table,
-reference analysis, development ablation table and statistical figures. Committed control
-results and failure-example images are retained. This mode is evidence replay, not a claim
-that GPU inference has been rerun.
+After dependencies are installed, the default command runs offline without image downloads
+or a GPU. It verifies frozen prompt/configuration hashes and the expected image counts and
+seeds, then recomputes results from **committed per-image verdict evidence**. It regenerates
+the main, paired, difficulty, reference-validation and ablation results. Committed controls
+and example images are retained; this mode does not repeat model inference.
 
-Outputs include `results/tables/test_headline.csv`, `test_headline.tex`, `test_summary.json`,
-`human_validation.json`, `ablation.csv`, and a seed/version/runtime log at
-`results/logs/reproduction.log`. The main table's numbers are recomputed, not copied.
+| What to inspect | Output |
+|---|---|
+| Main accuracy table | [`test_headline.csv`](results/tables/test_headline.csv) · [`LaTeX table`](results/tables/test_headline.tex) |
+| Paired comparisons and hypotheses | [`test_paired.csv`](results/tables/test_paired.csv) · [`test_results.md`](results/tables/test_results.md) |
+| Reference agreement and corrected rankings | [`human_validation.json`](results/tables/human_validation.json) |
+| Development ablation | [`ablation.csv`](results/tables/ablation.csv) |
+| Versions, seeds and elapsed time | [`reproduction.log`](results/logs/reproduction.log) |
+
+**Independent check:** a fresh GitHub clone on a separate Ubuntu 24.04 runner reproduced
+all four checked CSV tables exactly after ignoring platform line endings, and **all 14 CPU
+tests passed**. [View the run](https://github.com/Mr-Oggy-bot/compositionality-benchmark/actions/runs/46248781996)
+or its [committed execution log](results/logs/github_actions_reproduction.log).
+
+## Results
+
+![Automatic verifier accuracy and model-ranking sensitivity after correction using one AI reference](docs/figures/benchmark_overview.png)
+
+The left panel uses a full 0–100% accuracy scale. The right panel shows corrected
+SDXL-minus-SD-1.5 gaps; the dashed line denotes no difference. Error bars are 95% bootstrap
+confidence intervals. The corrected estimates use **100 AI-labelled reference images**.
+
+| Model | Counting | Colour binding | Spatial relations | Overall |
+|---|---:|---:|---:|---:|
+| SD-1.5 | 0.215 | 0.080 | 0.070 | 0.122 |
+| SDXL | **0.330** | **0.230** | **0.230** | **0.263** |
+| SDXL minus SD-1.5 | +0.115 | +0.150 | +0.160 | — |
+
+Strict accuracy counts uncertain verdicts as not passed. Each skill has 400 SD-1.5 images
+and 100 SDXL images. Confidence intervals resample prompts rather than treating seeds as
+independent prompts. Source: [`test_headline.csv`](results/tables/test_headline.csv).
+
+| Paired comparison | SDXL − SD-1.5 | Holm-adjusted p | Automatic-verifier conclusion |
+|---|---:|---:|---|
+| Counting | +0.115 | 0.0143 | SDXL scores higher |
+| Colour binding | +0.150 | 0.0011 | SDXL scores higher |
+| Spatial relations | +0.160 | 0.0005 | SDXL scores higher |
+
+Source: [`test_paired.csv`](results/tables/test_paired.csv). These conclusions concern the
+**frozen automatic verifier**, whose reliability is examined below.
+
+## How it works
+
+```mermaid
+flowchart LR
+    P["Frozen balanced prompts"] --> G["SD-1.5 / SDXL images"]
+    G --> D["GroundingDINO detection"]
+    D --> V["Counting / colour / spatial rules"]
+    C["240 development AI labels"] --> F["Calibrate and freeze"]
+    F --> V
+    V --> T["Pass / fail / uncertain"]
+    T --> S["Scores and bootstrap CIs"]
+    T --> R["Agreement and ranking sensitivity"]
+    A["100 test AI-reference labels"] --> R
+```
+
+| Skill | Implemented check |
+|---|---|
+| Counting | Compare requested count with confident and borderline detections |
+| Colour binding | Use SAM object masks and the selected CLIP masked-crop reader; check each object's requested colour |
+| Spatial relations | Compare object-box geometry, with an uncertainty margin for borderline cases |
+
+GroundingDINO is queried with object nouns, so requested colour words do not decide the
+detection step. Calibration uses development images only; the test configuration is
+frozen with hash **`cf742f1e40a9a1a1`**. Each verdict records a reason and configuration hash.
+See [`configs/verifier.json`](configs/verifier.json), [`compbench/rules.py`](compbench/rules.py)
+and [`report/main.tex`](report/main.tex) for the full method.
+
+## Ablation
+
+![Colour-reader ablation on 80 development images: initial HSV, tuned HSV and tuned CLIP](docs/figures/colour_reader_ablation.png)
+
+| Colour reader | Split | Images | Agreement with AI reference, Cohen's κ |
+|---|---|---:|---:|
+| HSV, initial thresholds | Development | 80 | 0.611 |
+| HSV, tuned | Development | 80 | 0.639 |
+| CLIP, tuned | Development | 80 | **0.667** |
+
+Tuned CLIP adds **0.029** agreement over tuned HSV using unrounded values. All arms use
+the same development images and reference labels. This is descriptive development evidence;
+it is not a claimed test-set gain or significance result. The frozen test configuration is unchanged.
+
+Recreate the ablation table and README charts with:
+
+```bash
+python -m compbench.ablate
+python scripts/build_readme_figures.py
+```
+
+Evidence: [`ablation.csv`](results/tables/ablation.csv) ·
+[`per-image ablation logs`](results/ablation_logs/) ·
+[`chart-generation script`](scripts/build_readme_figures.py).
+
+## Reliability and failure analysis
+
+The extension asks whether grader error changes the model ranking. The reference comes
+from **one AI annotator**, not independent human judges. Corrected estimates use
+Horvitz–Thompson weighting for the stratified validation sample.
+
+| Skill | κ vs AI reference | Corrected gap, SDXL − SD-1.5 [95% CI] | Interval excludes zero? |
+|---|---:|---:|---|
+| Counting | 0.654 | +0.036 [−0.038, +0.073] | No |
+| Colour binding | 0.457 | **+0.390 [+0.184, +0.606]** | **Yes** |
+| Spatial relations | 0.291 | +0.193 [−0.139, +0.522] | No |
+
+Source: [`human_validation.json`](results/tables/human_validation.json).
+Counting also fails the real-image reliability gate: the 60-image COCO check matches
+**0.750** of labels against the required **0.800**. It remains flagged as not reliably
+measurable by this verifier, despite its higher agreement on generated reference images.
+
+![Actual experiment examples showing colour swap, under-count or merged detection, and an uncertain counting verdict](results/figures/fig3_examples.png)
+
+These are actual experiment images with detection boxes and recorded verdict reasons.
+They show a generated colour swap, an under-count/merged-detection verdict and an uncertain
+counting case. They help distinguish generation failures from grading problems; the examples
+are diagnostics rather than human-certified ground truth.
+
+<details>
+<summary>View difficulty slices and additional diagnostic evidence</summary>
+
+![Difficulty breakdown for counting, colour twins and colour failure types](results/figures/fig5_difficulty.png)
+
+Counting generally worsens at larger requested counts, but SDXL's rebound at N=5 leaves
+the monotonic-counting hypothesis inconclusive. Colour-prior conflicts and spatial ambiguity
+expose further failure cases. The pre-declared hypothesis outcomes remain unchanged.
+
+- [`Difficulty table`](results/tables/test_difficulty.csv)
+- [`Mirror and shuffled-prompt controls`](results/tables/controls_test.json)
+- [`COCO reliability check`](results/tables/coco_check.json)
+- [`Test verdicts with reasons`](results/verdicts/)
+
+</details>
+
+## Changes from the proposal
+
+| Item | Proposed | Completed |
+|---|---|---|
+| Test generation | 2,400 images; four seeds per model | 1,500 images; four SD-1.5 seeds and one SDXL seed |
+| Reference validation | Two independent humans and adjudication | One AI reference; human double annotation incomplete |
+| Disagreement taxonomy | Fully cause-labelled errors | Diagnostic analysis completed; formal cause labels incomplete |
+
+| Gate | Recorded outcome | Evidence |
+|---|---|---|
+| 1 · Verifier reliability | Does not pass in full: counting dev κ 0.339; COCO 0.750 < 0.800 | [`calibration.json`](results/tables/calibration.json), [`coco_check.json`](results/tables/coco_check.json) |
+| 2 · Image generation | Complete for the reduced design | [`generation_summary.json`](results/logs/generation_summary.json) |
+| 3 · Controls | Mirror and applicable shuffle controls pass | [`controls_test.json`](results/tables/controls_test.json) |
+| 4 · Human validation | Incomplete; single AI reference used | [`human_validation.json`](results/tables/human_validation.json) |
+| 5 · Reproducibility | Offline replay passes on a separate cloud runner | [`execution log`](results/logs/github_actions_reproduction.log) |
+
+**Hypotheses:** H1 is supported by verifier scores; H2–H4 are inconclusive; H5 is not
+supported. The hypotheses were not rewritten to fit the results. The principal limits
+are the reduced SDXL seed coverage, narrow prompt vocabulary, detector sensitivity and
+absence of independent human validation.
+
+## Data and downloads
+
+The project generates **300 test prompts**: 100 counting, 100 colour binding and 100 spatial.
+Development uses **30 prompts with a disjoint object vocabulary**. Small frozen prompt and
+annotation manifests remain in Git as benchmark definitions and evidence. Bulk images,
+detection caches and model checkpoints stay outside Git.
+
+| Subset | Prompts / selection | Seeds | Images |
+|---|---|---|---:|
+| SD-1.5 test | 300 prompts | 0, 1, 2, 3 | 1,200 |
+| SDXL test | Same 300 prompts | 1 | 300 |
+| Development | 30 prompts × two models | 0, 1, 2, 3 | 240 |
+| Test-reference validation | Stratified by model, skill and verifier verdict | From reported test subset | 100 |
+| COCO real-image control | 30 counting + 30 spatial; val2017 | N/A | 60 |
+
+COCO source: [official dataset downloads](https://cocodataset.org/#download).
+Exact control IDs: [`data/coco_check/items.jsonl`](data/coco_check/items.jsonl).
+
+[Experiment data v1](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/tag/data-v1)
+provides these downloads. Extra/partial image runs are retained for provenance and excluded
+from all reported test tables. No Kaggle archive is included.
+
+| Download | Size | Contents |
+|---|---:|---|
+| [Images](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/images.zip) | 1.34 GiB | `data/images/` and `data/coco_check/`, including generation manifests |
+| [Detection caches](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/detection-caches.zip) | 38 MiB | Five cached detection files in `data/detections/` |
+| [Original logs](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/logs.zip) | 24 KB | Original pipeline logs in `logs/` |
+| [SHA-256 checksums](https://github.com/Mr-Oggy-bot/compositionality-benchmark/releases/download/data-v1/SHA256SUMS.txt) | Small text file | Archive integrity checks |
+
+Exact sizes and hashes: [`data/RELEASE_MANIFEST.json`](data/RELEASE_MANIFEST.json).
+Extract archives at the repository root. No checkpoint download is needed for CPU evidence replay.
+
+## Reproducibility
+
+| Mode | Command | Required inputs | What it does |
+|---|---|---|---|
+| CPU evidence replay | `bash run_all.sh` | Committed evidence + CPU requirements | Recomputes tables, reference analysis, ablation and statistical figures |
+| Cached rule verification | `bash run_all.sh --from-cache` | Detection-cache download | Reruns verification, COCO scoring, controls and development ablation |
+| GPU regeneration | `bash run_all.sh --gpu` | Full requirements, CUDA, pretrained checkpoints | Regenerates images and detections for the reported seed design, then runs analysis |
+
+[`requirements-cpu.txt`](requirements-cpu.txt) pins the validated CPU environment.
+[`requirements.txt`](requirements.txt) lists full CPU/GPU dependencies. All modes keep
+the test configuration frozen. The GPU path uses four SD-1.5 test seeds and **SDXL seed 1
+only**; reference images are not automatically sampled or relabelled.
+
+<details>
+<summary>Download caches, verify checksums and run optional modes</summary>
 
 For independent rule verification, download caches first (Git Bash/Linux):
 
@@ -102,12 +269,9 @@ SDXL, matching the reported design. It does not automatically sample or relabel 
 images, and it never recalibrates the frozen test configuration. Checkpoint caches are
 needed for an offline GPU demo; the CPU evidence-replay demo works without them.
 
-## Hardware, runtime and seeds
+</details>
 
-Generation logs selected for the reported experiment are committed under
-`results/logs/generation_{dev,test}_{sd15,sdxl}.jsonl`; they contain individual seeds,
-checkpoint revisions, library versions, image SHA-256 and timings. Aggregates are in
-`results/logs/generation_summary.json`.
+## Hardware and runtime
 
 | Stage | Hardware | Recorded generation time |
 |---|---|---:|
@@ -116,35 +280,39 @@ checkpoint revisions, library versions, image SHA-256 and timings. Aggregates ar
 | SD-1.5 development | RTX 4060 Laptop GPU | 1,581.98 s |
 | SDXL development | RTX 4060 Laptop GPU, CPU offload | 30,191.22 s |
 
-These are sums of per-image generation times, **not parallel wall-clock durations**;
-model loading/detection is excluded. CPU replay took approximately 14 seconds in the
-initial finalisation run on this laptop; use the committed reproduction log for the
-measured run and environment. Different GPUs can produce different images despite seeds.
-Generation uses 50 steps and fp16: SD-1.5 is 512 px, PNDM, guidance 7.5; SDXL is 1024 px,
-Euler, guidance 5.0, no refiner. Bootstrap/random seeds are fixed in code and printed
-by the reproduction command.
+These are sums of per-image generation times, not parallel wall-clock durations; model
+loading and detection are excluded. Generation uses 50 steps and fp16: SD-1.5 at 512 px,
+PNDM, guidance 7.5; SDXL at 1024 px, Euler, guidance 5.0, refiner off.
 
-## Ablation, extension and proposal changes
+The independent Ubuntu runner completed CPU replay in **5.716 seconds**, excluding
+dependency installation. This is a measured run rather than a hardware-independent runtime
+guarantee. Generation and statistical seeds are fixed and printed in logs; GPUs may still
+produce different images despite identical seeds.
 
-The development-only colour-reader ablation uses the same 80 colour images/reference
-labels: initial HSV kappa **0.611**, tuned HSV **0.639**, tuned CLIP **0.667**. It is a
-descriptive dev comparison, not a claimed test gain. Evidence is committed in
-`results/ablation_logs/`; `python -m compbench.ablate` reconstructs its table.
+Evidence: [`generation logs`](results/logs/) ·
+[`generation summary`](results/logs/generation_summary.json) ·
+[`independent replay log`](results/logs/github_actions_reproduction.log).
 
-The extension investigates differential grader error. Reference-corrected SDXL-minus-SD1.5
-gaps are counting **0.036 [-0.038, 0.073]**, colour **0.390 [0.184, 0.606]**, spatial
-**0.193 [-0.139, 0.522]**. Only colour excludes zero. AI-reference agreement is
-kappa **0.654 / 0.457 / 0.291** for counting/colour/spatial.
+## Repository guide
 
-The proposal planned 2,400 test images and two independent human annotators. The actual
-run reduces SDXL to one test seed and uses one AI annotator. Human adjudication and the
-fully cause-labelled taxonomy remain incomplete. Gate 1 fails in full (counting dev
-kappa 0.339, COCO match 0.750 < 0.800); Gate 2 is complete for the reduced design;
-Gate 3 mirror/applicable shuffle controls pass; Gate 4 human validation is incomplete.
-Offline replay supports Gate 5. H1 is supported by verifier scores, H2-H4 are inconclusive,
-and H5 is not supported. None of the hypotheses was changed to fit the test result.
+```text
+compbench/             Generation, verification, calibration and statistical analysis
+configs/               Generation settings and frozen verifier configuration
+data/prompts/          Frozen prompt suite, split lock and shuffle map
+human/                 Annotation guidelines, sample and declared AI reference labels
+results/verdicts/      Per-image verdicts, reasons and configuration hashes
+results/ablation_logs/ Per-image development ablation evidence
+results/tables/        Main table, paired tests, controls and reliability analysis
+results/logs/          Seeds, generation timings and reproduction evidence
+results/figures/       Report figures and diagnostic examples
+docs/figures/          README charts generated from committed results
+scripts/               README chart-generation script
+report/                CVPR LaTeX source and references
+tests/                 CPU rules and statistics checks
+run_all.sh             One-command reproduction entry point
+```
 
-## Credits and reused assets
+## Credits
 
 Our project code implements the benchmark templates, post-processing rules, calibration,
 statistics and orchestration, with declared AI assistance. Pretrained inference and its
@@ -166,32 +334,35 @@ underlying implementations are reused; no model training is claimed.
 Related research papers and methods are cited in `report/refs.bib` and positioned in the
 report. The prompt suite is project-generated; it is not a downloaded GenEval test set.
 
-## Contribution statement and AI declaration
+## Team and AI declaration
 
-Responsibilities allocated for this submission, which **both authors must verify before
-submission**: Shrey Singh handles data preparation and image-generation/experiment execution;
-Manan Gangawal handles evaluation/reproducibility review and report/presentation review.
-This allocation must be corrected if it differs from completed individual work.
+**Assigned submission responsibilities — both authors must verify these against their
+completed work before submission:**
 
-**Claude supplied 240 development annotations and 100 test-reference annotations. They
-are AI labels, not human ground truth.** ChatGPT/Codex assisted the finalisation with
-reproducibility code, ablation scripts, report editing, slides and packaging. Historical
-AI assistance beyond the available records has not been independently audited. The
-reference-source limitation is carried into the report's conclusions. Both authors must
-review the code, figures, citations and claims, confirm the declarations, and be able to
-explain the work individually.
+| Team member | Roll number | Assigned responsibility |
+|---|---|---|
+| Shrey Singh | 1024030973 | Data preparation and image-generation/experiment execution |
+| Manan Gangawal | 1024030966 | Evaluation/reproducibility review; report and presentation review |
 
-## Checks and remaining author actions
+Correct this allocation if it differs from actual individual contributions.
 
-`python tests/test_core.py` runs CPU rule/statistic tests. A fresh clone on a separate
-GitHub-hosted Ubuntu 24.04 runner reproduced the main, paired, difficulty and ablation
-CSV tables exactly after ignoring platform line endings, and all 14 tests passed.
-[Independent reproduction run](https://github.com/Mr-Oggy-bot/compositionality-benchmark/actions/runs/46248781996)
-and its committed log at `results/logs/github_actions_reproduction.log` record the
-environment, seeds and checks. This is a separate cloud machine; the team should also
-rehearse the offline demo on the laptop used for the viva. Both authors must verify their
-contributions and review the declaration on the report's final page before submission.
-The report lists both authors' names and the date, 29 November 2026, as requested.
-The updated course instruction requires two separate uploads: the original proposal PDF
-and `UCS532_P41_1024030973_1024030966.zip`. Keep the proposal alongside the final ZIP
-in the course submission; it is not included inside the ZIP.
+**Claude supplied 240 development annotations and 100 test-reference annotations. These
+are AI labels, not human ground truth.** ChatGPT/Codex assisted reproducibility code,
+ablation scripts, analysis, report editing, slides, README visuals and packaging.
+Historical AI assistance beyond the available records has not been independently audited.
+Both authors remain responsible for reviewing the code, figures, citations and claims,
+confirming the declarations, and explaining the work individually.
+
+## Submission
+
+The updated course instruction requires **two separate uploads**:
+
+| Local hand-in file | Purpose |
+|---|---|
+| Original proposal PDF | Retain or re-upload the proposal alongside the final ZIP |
+| `UCS532_P41_1024030973_1024030966.zip` | Final report PDF, one 10-slide PPTX, repository link and results/logs |
+
+The proposal is separate from the ZIP. Hand-in binaries, bulk data and checkpoints are
+kept outside the source repository. The report records both author names and the date,
+29 November 2026. Before submission, verify actual contributions and rehearse the offline
+demo on the laptop used for the viva.
