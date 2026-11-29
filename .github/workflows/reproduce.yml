@@ -1,0 +1,49 @@
+name: Fresh-clone reproduction
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reproduce.yml'
+      - 'compbench/**'
+      - 'configs/**'
+      - 'data/prompts/**'
+      - 'human/labels/**'
+      - 'results/verdicts/**'
+      - 'results/ablation_logs/**'
+      - 'results/tables/**'
+      - 'requirements-cpu.txt'
+      - 'run_all.sh'
+      - 'tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install CPU requirements
+        run: python -m pip install -r requirements-cpu.txt
+      - name: Reproduce without images or detection caches
+        shell: bash
+        run: |
+          test ! -d data/images
+          test ! -d data/detections
+          mkdir -p /tmp/compbench-expected
+          cp results/tables/{test_headline,test_paired,test_difficulty,ablation}.csv /tmp/compbench-expected/
+          bash run_all.sh
+          for table in test_headline test_paired test_difficulty ablation; do
+            diff -u "/tmp/compbench-expected/$table.csv" "results/tables/$table.csv"
+          done
+          echo 'PASS: all four reproduced CSV tables match the committed evidence exactly.'
+      - name: Check CPU rules and statistics
+        run: python tests/test_core.py
