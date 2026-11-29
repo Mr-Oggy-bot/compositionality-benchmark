@@ -42,7 +42,7 @@ jobs:
           cp results/tables/{test_headline,test_paired,test_difficulty,ablation}.csv /tmp/compbench-expected/
           bash run_all.sh
           for table in test_headline test_paired test_difficulty ablation; do
-            diff -u "/tmp/compbench-expected/$table.csv" "results/tables/$table.csv"
+            diff --strip-trailing-cr -u "/tmp/compbench-expected/$table.csv" "results/tables/$table.csv"
           done
           echo 'PASS: all four reproduced CSV tables match the committed evidence exactly.'
       - name: Check CPU rules and statistics
