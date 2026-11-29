@@ -28,5 +28,6 @@
   "proposal_file": "P41_Compositionality_Benchmark_Proposal (1).pdf",
   "final_form_upload": "not performed; upload the original proposal PDF and final ZIP as two separate files, retaining both",
   "presentation_source": "presentation/P41_compositionality.pptx",
-  "presentation_sha256": "ea33280fe8586f6e854d15014642de05c18b4d09b3ddb79c1422ebecd2f65c12"
+  "presentation_sha256": "99ba9dcba0fed3579f75aa0f38dc2e4356d278dc44769c9a9c5e57a6590d16a7",
+  "presentation_github_hyperlink": "Slide 10: object-level and text-level external hyperlinks both verified through the hidden PowerPoint document API"
 }
