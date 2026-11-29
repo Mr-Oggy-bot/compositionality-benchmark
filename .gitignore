@@ -39,6 +39,7 @@ kaggle.json
 /presentation/
 /report_overleaf.zip
 /P41_Compositionality_Benchmark_Proposal (1).pdf
+/report/signatures/
 
 # LaTeX build products (keep sources and the Overleaf upload bundle)
 /report/*.aux

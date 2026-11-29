@@ -23,6 +23,11 @@
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\RESULT}[1]{\textcolor{red}{[RESULT: #1]}}
+% Author-supplied signatures are private submission assets, excluded from Git.
+\newcommand{\authorsignature}[1]{%
+  \IfFileExists{signatures/#1.png}{\includegraphics[height=1.3cm,width=0.95\linewidth,keepaspectratio]{signatures/#1.png}}{%
+  \IfFileExists{report/signatures/#1.png}{\includegraphics[height=1.3cm,width=0.95\linewidth,keepaspectratio]{report/signatures/#1.png}}%
+  {\rule{0pt}{1.3cm}}}}
 % Results are looked up in ../results (compiling inside report/) or results/ (Overleaf, which
 % compiles from the project root).
 \newcommand{\figorplaceholder}[2]{%
@@ -435,7 +440,14 @@ reproducibility code, ablation scripts, report editing, slides and packaging.
 Historical assistance beyond the saved records has not been independently audited.
 Both authors remain responsible for checking the code, numbers, citations and claims.
 
-\noindent Shrey Singh\\[5pt]
-Manan Gangawal\\[5pt]
-Date: 29 November 2026
+\par\vspace{3pt}
+\noindent\begin{minipage}[b]{0.48\linewidth}
+\centering\authorsignature{shrey}\\[2pt]
+Shrey Singh
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+\centering\authorsignature{manan}\\[2pt]
+Manan Gangawal
+\end{minipage}
+\par\vspace{5pt}\noindent Date: 29 November 2026
 \end{document}

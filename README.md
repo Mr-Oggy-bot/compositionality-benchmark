@@ -363,6 +363,7 @@ The updated course instruction requires **two separate uploads**:
 | `UCS532_P41_1024030973_1024030966.zip` | Final report PDF, one 10-slide PPTX, repository link and results/logs |
 
 The proposal is separate from the ZIP. Hand-in binaries, bulk data and checkpoints are
-kept outside the source repository. The report records both author names and the date,
-29 November 2026. Before submission, verify actual contributions and rehearse the offline
+kept outside the source repository. The submission report contains the author-supplied
+signature images, both names and the date, 29 November 2026. The signature images are private
+and excluded from Git. Before submission, verify actual contributions and rehearse the offline
 demo on the laptop used for the viva.
