@@ -1,0 +1,363 @@
+﻿2026-11-29T09:43:14.5210629Z Current runner version: '2.338.2'
+2026-11-29T09:43:14.5233690Z ##[group]Runner Image Provisioner
+2026-11-29T09:43:14.5234514Z Hosted Compute Agent
+2026-11-29T09:43:14.5235216Z Version: 20261111.635
+2026-11-29T09:43:14.5235874Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T09:43:14.5236900Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T09:43:14.5237601Z Worker ID: {3e14c017-be0a-4d46-93db-6fe48afe2593}
+2026-11-29T09:43:14.5238293Z Region: centralus
+2026-11-29T09:43:14.5238816Z Cloud: Azure
+2026-11-29T09:43:14.5239432Z ##[endgroup]
+2026-11-29T09:43:14.5240767Z ##[group]Operating System
+2026-11-29T09:43:14.5241381Z Ubuntu
+2026-11-29T09:43:14.5241890Z 24.04.5
+2026-11-29T09:43:14.5242377Z LTS
+2026-11-29T09:43:14.5242936Z ##[endgroup]
+2026-11-29T09:43:14.5243465Z ##[group]Runner Image
+2026-11-29T09:43:14.5244052Z Image: ubuntu-24.04
+2026-11-29T09:43:14.5244607Z Version: 20261122.23.1
+2026-11-29T09:43:14.5245837Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-29T09:43:14.5247589Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-29T09:43:14.5248525Z ##[endgroup]
+2026-11-29T09:43:14.5249707Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T09:43:14.5252072Z Contents: read
+2026-11-29T09:43:14.5252714Z Metadata: read
+2026-11-29T09:43:14.5253214Z ##[endgroup]
+2026-11-29T09:43:14.5255564Z Secret source: Actions
+2026-11-29T09:43:14.5256670Z Cache mode: write
+2026-11-29T09:43:14.5257793Z Prepare workflow directory
+2026-11-29T09:43:14.5573802Z Prepare all required actions
+2026-11-29T09:43:14.5621861Z Getting action download info
+2026-11-29T09:43:14.8314880Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-29T09:43:15.4484553Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-11-29T09:43:15.7159042Z Complete job name: reproduce
+2026-11-29T09:43:15.7971655Z ##[group]Run actions/checkout@v7
+2026-11-29T09:43:15.7972728Z with:
+2026-11-29T09:43:15.7973298Z   persist-credentials: false
+2026-11-29T09:43:15.7974049Z   repository: Mr-Oggy-bot/compositionality-benchmark
+2026-11-29T09:43:15.7978846Z   token: ***
+2026-11-29T09:43:15.7979420Z   ssh-strict: true
+2026-11-29T09:43:15.7980031Z   ssh-user: git
+2026-11-29T09:43:15.7980617Z   clean: true
+2026-11-29T09:43:15.7981203Z   sparse-checkout-cone-mode: true
+2026-11-29T09:43:15.7981854Z   fetch-depth: 1
+2026-11-29T09:43:15.7982410Z   fetch-tags: false
+2026-11-29T09:43:15.7983003Z   show-progress: true
+2026-11-29T09:43:15.7983701Z   lfs: false
+2026-11-29T09:43:15.7984245Z   submodules: false
+2026-11-29T09:43:15.7984826Z   set-safe-directory: true
+2026-11-29T09:43:15.7985490Z   allow-unsafe-pr-checkout: false
+2026-11-29T09:43:15.7986534Z ##[endgroup]
+2026-11-29T09:43:18.1344302Z Syncing repository: Mr-Oggy-bot/compositionality-benchmark
+2026-11-29T09:43:18.1346384Z ##[group]Getting Git version info
+2026-11-29T09:43:18.1347084Z Working directory is '/home/runner/work/compositionality-benchmark/compositionality-benchmark'
+2026-11-29T09:43:18.1348060Z [command]/usr/bin/git version
+2026-11-29T09:43:18.2889435Z git version 2.56.1
+2026-11-29T09:43:18.2908328Z ##[endgroup]
+2026-11-29T09:43:18.2920153Z Temporarily overriding HOME='/home/runner/work/_temp/6a5f24d9-b95c-449a-9e5d-efbd0888db40' before making global git config changes
+2026-11-29T09:43:18.2922060Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T09:43:18.2927787Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/compositionality-benchmark/compositionality-benchmark
+2026-11-29T09:43:18.3127339Z Deleting the contents of '/home/runner/work/compositionality-benchmark/compositionality-benchmark'
+2026-11-29T09:43:18.3130703Z ##[group]Determining repository object format
+2026-11-29T09:43:18.3132148Z ##[endgroup]
+2026-11-29T09:43:18.3132877Z ##[group]Initializing the repository
+2026-11-29T09:43:18.3136017Z [command]/usr/bin/git init /home/runner/work/compositionality-benchmark/compositionality-benchmark
+2026-11-29T09:43:18.3824372Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T09:43:18.3825384Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T09:43:18.3826389Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T09:43:18.3826946Z hint: call:
+2026-11-29T09:43:18.3827267Z hint:
+2026-11-29T09:43:18.3827766Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T09:43:18.3828190Z hint:
+2026-11-29T09:43:18.3828694Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T09:43:18.3829376Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T09:43:18.3829841Z hint:
+2026-11-29T09:43:18.3830240Z hint: 	git branch -m <name>
+2026-11-29T09:43:18.3830600Z hint:
+2026-11-29T09:43:18.3831125Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T09:43:18.4017068Z Initialized empty Git repository in /home/runner/work/compositionality-benchmark/compositionality-benchmark/.git/
+2026-11-29T09:43:18.4028142Z [command]/usr/bin/git remote add origin https://github.com/Mr-Oggy-bot/compositionality-benchmark
+2026-11-29T09:43:18.4270101Z ##[endgroup]
+2026-11-29T09:43:18.4271566Z ##[group]Disabling automatic garbage collection
+2026-11-29T09:43:18.4273047Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T09:43:18.4306094Z ##[endgroup]
+2026-11-29T09:43:18.4307149Z ##[group]Setting up auth
+2026-11-29T09:43:18.4307800Z Removing SSH command configuration
+2026-11-29T09:43:18.4311400Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T09:43:18.4345301Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T09:43:18.6465025Z Removing HTTP extra header
+2026-11-29T09:43:18.6470176Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T09:43:18.6501819Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T09:43:18.6685840Z Removing includeIf entries pointing to credentials config files
+2026-11-29T09:43:18.6690267Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T09:43:18.6727054Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T09:43:18.6920097Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T09:43:18.6957877Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/compositionality-benchmark/compositionality-benchmark/.git.path /home/runner/work/_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config
+2026-11-29T09:43:18.6993375Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/compositionality-benchmark/compositionality-benchmark/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config
+2026-11-29T09:43:18.7026763Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config
+2026-11-29T09:43:18.7059135Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config
+2026-11-29T09:43:18.7090333Z ##[endgroup]
+2026-11-29T09:43:18.7091319Z ##[group]Fetching the repository
+2026-11-29T09:43:18.7098103Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5b7c2d32bb1f0e0531e9851c1e1998ac803f3fa9:refs/remotes/origin/main
+2026-11-29T09:43:19.3382301Z From https://github.com/Mr-Oggy-bot/compositionality-benchmark
+2026-11-29T09:43:19.3382978Z  * [new ref]         5b7c2d32bb1f0e0531e9851c1e1998ac803f3fa9 -> origin/main
+2026-11-29T09:43:19.3390866Z [command]/usr/bin/git branch --list --remote origin/main
+2026-11-29T09:43:19.3426962Z   origin/main
+2026-11-29T09:43:19.3434410Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-11-29T09:43:19.3458680Z 5b7c2d32bb1f0e0531e9851c1e1998ac803f3fa9
+2026-11-29T09:43:19.3461399Z ##[endgroup]
+2026-11-29T09:43:19.3462431Z ##[group]Determining the checkout info
+2026-11-29T09:43:19.3463510Z ##[endgroup]
+2026-11-29T09:43:19.3468165Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T09:43:19.3729152Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T09:43:19.3762894Z ##[group]Checking out the ref
+2026-11-29T09:43:19.3768220Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-29T09:43:19.4020877Z Switched to a new branch 'main'
+2026-11-29T09:43:19.4069627Z branch 'main' set up to track 'origin/main'.
+2026-11-29T09:43:19.4075563Z ##[endgroup]
+2026-11-29T09:43:19.4137218Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T09:43:19.4160505Z 5b7c2d32bb1f0e0531e9851c1e1998ac803f3fa9
+2026-11-29T09:43:19.4162070Z ##[group]Removing auth
+2026-11-29T09:43:19.4162699Z Removing SSH command configuration
+2026-11-29T09:43:19.4163408Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T09:43:19.4202852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T09:43:19.4395987Z Removing HTTP extra header
+2026-11-29T09:43:19.4399400Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T09:43:19.4438142Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T09:43:19.4625537Z Removing includeIf entries pointing to credentials config files
+2026-11-29T09:43:19.4629314Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T09:43:19.4663597Z includeif.gitdir:/home/runner/work/compositionality-benchmark/compositionality-benchmark/.git.path
+2026-11-29T09:43:19.4664983Z includeif.gitdir:/home/runner/work/compositionality-benchmark/compositionality-benchmark/.git/worktrees/*.path
+2026-11-29T09:43:19.4665975Z includeif.gitdir:/github/workspace/.git.path
+2026-11-29T09:43:19.4666940Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T09:43:19.4674351Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/compositionality-benchmark/compositionality-benchmark/.git.path
+2026-11-29T09:43:19.4697182Z /home/runner/work/_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config
+2026-11-29T09:43:19.4713851Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/compositionality-benchmark/compositionality-benchmark/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-611a93cb\-0e33\-4c35\-8eeb\-ad716773c66c\.config
+2026-11-29T09:43:19.4748693Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/compositionality-benchmark/compositionality-benchmark/.git/worktrees/*.path
+2026-11-29T09:43:19.4771520Z /home/runner/work/_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config
+2026-11-29T09:43:19.4783730Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/compositionality-benchmark/compositionality-benchmark/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-611a93cb\-0e33\-4c35\-8eeb\-ad716773c66c\.config
+2026-11-29T09:43:19.4819718Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-29T09:43:19.4842044Z /github/runner_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config
+2026-11-29T09:43:19.4858019Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-611a93cb\-0e33\-4c35\-8eeb\-ad716773c66c\.config
+2026-11-29T09:43:19.4885060Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T09:43:19.4907860Z /github/runner_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config
+2026-11-29T09:43:19.4914809Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-611a93cb\-0e33\-4c35\-8eeb\-ad716773c66c\.config
+2026-11-29T09:43:19.5014227Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T09:43:19.5194836Z Removing credentials config '/home/runner/work/_temp/git-credentials-611a93cb-0e33-4c35-8eeb-ad716773c66c.config'
+2026-11-29T09:43:19.5204201Z ##[endgroup]
+2026-11-29T09:43:19.5451277Z ##[group]Run actions/setup-python@v7
+2026-11-29T09:43:19.5451611Z with:
+2026-11-29T09:43:19.5451937Z   python-version: 3.12
+2026-11-29T09:43:19.5452270Z   check-latest: false
+2026-11-29T09:43:19.5455012Z   token: ***
+2026-11-29T09:43:19.5455417Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-11-29T09:43:19.5455852Z   update-environment: true
+2026-11-29T09:43:19.5456354Z   allow-prereleases: false
+2026-11-29T09:43:19.5456700Z   freethreaded: false
+2026-11-29T09:43:19.5457006Z ##[endgroup]
+2026-11-29T09:43:19.6554495Z ##[group]Installed versions
+2026-11-29T09:43:19.7156306Z Successfully set up CPython (3.12.16)
+2026-11-29T09:43:19.7157186Z ##[endgroup]
+2026-11-29T09:43:19.7274801Z ##[group]Run python -m pip install -r requirements-cpu.txt
+2026-11-29T09:43:19.7275388Z [36;1mpython -m pip install -r requirements-cpu.txt[0m
+2026-11-29T09:43:19.7361751Z shell: /usr/bin/bash -e {0}
+2026-11-29T09:43:19.7362105Z env:
+2026-11-29T09:43:19.7362644Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:19.7363160Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T09:43:19.7363665Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:19.7364129Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:19.7364581Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:19.7365111Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T09:43:19.7365512Z ##[endgroup]
+2026-11-29T09:43:23.3713070Z Collecting numpy==2.5.5 (from -r requirements-cpu.txt (line 1))
+2026-11-29T09:43:23.4735656Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-11-29T09:43:23.6131893Z Collecting scipy==1.18.1 (from -r requirements-cpu.txt (line 2))
+2026-11-29T09:43:23.6287371Z   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-11-29T09:43:23.7472380Z Collecting scikit-learn==1.9.1 (from -r requirements-cpu.txt (line 3))
+2026-11-29T09:43:23.7624919Z   Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+2026-11-29T09:43:23.9379767Z Collecting pillow==13.0.0 (from -r requirements-cpu.txt (line 4))
+2026-11-29T09:43:23.9535525Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-11-29T09:43:24.0907119Z Collecting matplotlib==3.11.2 (from -r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.1060191Z   Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+2026-11-29T09:43:24.1547176Z Collecting joblib>=1.4.0 (from scikit-learn==1.9.1->-r requirements-cpu.txt (line 3))
+2026-11-29T09:43:24.1709630Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+2026-11-29T09:43:24.2126851Z Collecting narwhals>=2.0.1 (from scikit-learn==1.9.1->-r requirements-cpu.txt (line 3))
+2026-11-29T09:43:24.2283983Z   Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+2026-11-29T09:43:24.2521286Z Collecting threadpoolctl>=3.5.0 (from scikit-learn==1.9.1->-r requirements-cpu.txt (line 3))
+2026-11-29T09:43:24.2673550Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+2026-11-29T09:43:24.3530892Z Collecting contourpy>=1.0.1 (from matplotlib==3.11.2->-r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.3683946Z   Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-11-29T09:43:24.3908022Z Collecting cycler>=0.10 (from matplotlib==3.11.2->-r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.4063380Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-11-29T09:43:24.5477888Z Collecting fonttools>=4.28.2 (from matplotlib==3.11.2->-r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.5629926Z   Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+2026-11-29T09:43:24.6464935Z Collecting kiwisolver>=1.3.1 (from matplotlib==3.11.2->-r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.6620662Z   Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+2026-11-29T09:43:24.6889572Z Collecting packaging>=20.0 (from matplotlib==3.11.2->-r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.7041116Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-29T09:43:24.7372761Z Collecting pyparsing>=3 (from matplotlib==3.11.2->-r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.7526051Z   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+2026-11-29T09:43:24.7772912Z Collecting python-dateutil>=2.7 (from matplotlib==3.11.2->-r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.7925896Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-11-29T09:43:24.8184002Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn==1.9.1->-r requirements-cpu.txt (line 3))
+2026-11-29T09:43:24.8338415Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-11-29T09:43:24.8597007Z Collecting tzdata (from python-dateutil>=2.7->matplotlib==3.11.2->-r requirements-cpu.txt (line 5))
+2026-11-29T09:43:24.8750477Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-11-29T09:43:24.8940652Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-11-29T09:43:25.0503988Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 106.1 MB/s  0:00:00
+2026-11-29T09:43:25.0673929Z Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-11-29T09:43:25.3097373Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 148.3 MB/s  0:00:00
+2026-11-29T09:43:25.3255465Z Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+2026-11-29T09:43:25.3880823Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 147.6 MB/s  0:00:00
+2026-11-29T09:43:25.4049224Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-11-29T09:43:25.4475424Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 173.2 MB/s  0:00:00
+2026-11-29T09:43:25.4635893Z Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+2026-11-29T09:43:25.5371763Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 136.1 MB/s  0:00:00
+2026-11-29T09:43:25.5528451Z Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+2026-11-29T09:43:25.5716333Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-11-29T09:43:25.5896391Z Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+2026-11-29T09:43:25.6376635Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 144.0 MB/s  0:00:00
+2026-11-29T09:43:25.6530215Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+2026-11-29T09:43:25.6715260Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-11-29T09:43:25.6898722Z Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+2026-11-29T09:43:25.6972890Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 236.2 MB/s  0:00:00
+2026-11-29T09:43:25.7126454Z Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+2026-11-29T09:43:25.7316627Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-29T09:43:25.7495230Z Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+2026-11-29T09:43:25.7672232Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-11-29T09:43:25.7845994Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+2026-11-29T09:43:25.8020407Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-11-29T09:43:26.3619946Z Installing collected packages: tzdata, threadpoolctl, pyparsing, pillow, packaging, numpy, narwhals, kiwisolver, fonttools, cycler, cloudpickle, scipy, python-dateutil, joblib, contourpy, scikit-learn, matplotlib
+2026-11-29T09:43:37.2927636Z
+2026-11-29T09:43:37.2946884Z Successfully installed cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 narwhals-2.29.0 numpy-2.5.5 packaging-26.4 pillow-13.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 scikit-learn-1.9.1 scipy-1.18.1 threadpoolctl-3.8.0 tzdata-2026.6
+2026-11-29T09:43:37.3850564Z ##[group]Run test ! -d data/images
+2026-11-29T09:43:37.3851000Z [36;1mtest ! -d data/images[0m
+2026-11-29T09:43:37.3851370Z [36;1mtest ! -d data/detections[0m
+2026-11-29T09:43:37.3851794Z [36;1mmkdir -p /tmp/compbench-expected[0m
+2026-11-29T09:43:37.3852897Z [36;1mcp results/tables/{test_headline,test_paired,test_difficulty,ablation}.csv /tmp/compbench-expected/[0m
+2026-11-29T09:43:37.3853512Z [36;1mbash run_all.sh[0m
+2026-11-29T09:43:37.3853950Z [36;1mfor table in test_headline test_paired test_difficulty ablation; do[0m
+2026-11-29T09:43:37.3854640Z [36;1m  diff --strip-trailing-cr -u "/tmp/compbench-expected/$table.csv" "results/tables/$table.csv"[0m
+2026-11-29T09:43:37.3855294Z [36;1mdone[0m
+2026-11-29T09:43:37.3855738Z [36;1mecho 'PASS: all four reproduced CSV tables match the committed evidence exactly.'[0m
+2026-11-29T09:43:37.3886670Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T09:43:37.3887235Z env:
+2026-11-29T09:43:37.3887678Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:37.3888237Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T09:43:37.3888731Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:37.3889170Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:37.3889676Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:37.3890129Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T09:43:37.3890534Z ##[endgroup]
+2026-11-29T09:43:37.5197391Z UCS532 P41 reproducibility run 2026-11-29T09:43:37.518782+00:00
+2026-11-29T09:43:37.5247226Z Platform: Linux-7.0.0-1020-azure-x86_64-with-glibc2.39; Python: 3.12.16
+2026-11-29T09:43:37.5248318Z numpy==2.5.5
+2026-11-29T09:43:37.5306839Z scipy==1.18.1
+2026-11-29T09:43:37.5307541Z scikit-learn==1.9.1
+2026-11-29T09:43:37.5356749Z matplotlib==3.11.2
+2026-11-29T09:43:37.5357555Z pillow==13.0.0
+2026-11-29T09:43:37.5358254Z Generation design: SD-1.5 test seeds [0, 1, 2, 3]; SDXL test seeds [1].
+2026-11-29T09:43:37.5359465Z Statistics seeds: headline/difficulty bootstrap 0; paired comparison 1; H4 4; reference ranking 3; validation bootstrap 0.
+2026-11-29T09:43:37.5360516Z $ python -m compbench.prompts --check
+2026-11-29T09:43:37.5924179Z test 5f1310686e2ec567 OK
+2026-11-29T09:43:37.5924789Z dev 1c1e256318a0e9a7 OK
+2026-11-29T09:43:37.5925687Z Frozen verifier hash: cf742f1e40a9a1a1
+2026-11-29T09:43:37.5926834Z Mode: offline replay of committed per-image verdict logs; no detector inference or retuning.
+2026-11-29T09:43:37.6054927Z sd15: 1200 images; seeds [0, 1, 2, 3]; verdicts {'uncertain': 201, 'fail': 853, 'pass': 146}
+2026-11-29T09:43:37.6101068Z sdxl: 300 images; seeds [1]; verdicts {'fail': 153, 'pass': 79, 'uncertain': 68}
+2026-11-29T09:43:37.6101906Z $ python -m compbench.score --split test
+2026-11-29T09:43:38.8693535Z # Results â€” split `test`
+2026-11-29T09:43:38.8693878Z
+2026-11-29T09:43:38.8694374Z ## Strict accuracy (prompt-clustered 95% CI)
+2026-11-29T09:43:38.8694659Z
+2026-11-29T09:43:38.8695042Z | Model | Skill | Strict acc. | Upper bound | Uncertain | pass@4 | Coverage | per-seed |
+2026-11-29T09:43:38.8695611Z |---|---|---|---|---|---|---|---|
+2026-11-29T09:43:38.8696411Z | sd15 | counting | 0.215 [0.163, 0.268] | 0.367 | 0.152 | 0.460 | 1.000 | 0.16, 0.17, 0.34, 0.19 |
+2026-11-29T09:43:38.8697108Z | sd15 | colour | 0.080 [0.052, 0.107] | 0.195 | 0.115 | 0.270 | 0.615 | 0.07, 0.09, 0.08, 0.08 |
+2026-11-29T09:43:38.8697851Z | sd15 | spatial | 0.070 [0.040, 0.105] | 0.305 | 0.235 | 0.200 | 0.383 | 0.07, 0.09, 0.05, 0.07 |
+2026-11-29T09:43:38.8698343Z | sd15 | **overall** | 0.122 | | | | | |
+2026-11-29T09:43:38.8698763Z | sdxl | counting | 0.330 [0.240, 0.420] | 0.440 | 0.110 | 0.330 | 1.000 | 0.33 |
+2026-11-29T09:43:38.8699334Z | sdxl | colour | 0.230 [0.150, 0.310] | 0.450 | 0.220 | 0.230 | 0.960 | 0.23 |
+2026-11-29T09:43:38.8699856Z | sdxl | spatial | 0.230 [0.150, 0.320] | 0.580 | 0.350 | 0.230 | 0.760 | 0.23 |
+2026-11-29T09:43:38.8700604Z | sdxl | **overall** | 0.263 | | | | | |
+2026-11-29T09:43:38.8700862Z
+2026-11-29T09:43:38.8701140Z ## Paired comparison  Î” = SDXL âˆ’ SD-1.5
+2026-11-29T09:43:38.8701388Z
+2026-11-29T09:43:38.8701655Z | Skill | Î” [95% CI] | Wilcoxon p | Holm p | Call |
+2026-11-29T09:43:38.8702065Z |---|---|---|---|---|
+2026-11-29T09:43:38.8702441Z | counting | 0.115 [0.022, 0.210] | 0.0143 | 0.0143 | SDXL better |
+2026-11-29T09:43:38.8703388Z | colour | 0.150 [0.070, 0.233] | 0.0005 | 0.0011 | SDXL better |
+2026-11-29T09:43:38.8703889Z | spatial | 0.160 [0.085, 0.240] | 0.0002 | 0.0005 | SDXL better |
+2026-11-29T09:43:38.8704175Z
+2026-11-29T09:43:38.8704341Z ## Pre-declared hypotheses
+2026-11-29T09:43:38.8704559Z
+2026-11-29T09:43:38.8704803Z - **H1** SDXL > SD-1.5 on colour binding and spatial relations: **supported**
+2026-11-29T09:43:38.8705439Z - **H2** SDXL's counting gain is smaller than its gain on either other skill: **inconclusive**
+2026-11-29T09:43:38.8706056Z - **H3** Counting accuracy is non-increasing in N for both models: **inconclusive**
+2026-11-29T09:43:38.8707049Z - **H4** Atypical-colour twins score below typical twins within prior-conflict pairs: **inconclusive**
+2026-11-29T09:43:38.8707863Z - **H5** Verifier kappa >= 0.60 on every skill, colour binding lowest: **pending human validation (python -m compbench.human analyse)**
+2026-11-29T09:43:38.8708633Z Controls: retained committed controls_test.json and coco_check.json; raw-cache mode reruns them.
+2026-11-29T09:43:38.8709165Z $ python -m compbench.ablate
+2026-11-29T09:43:38.9978066Z start_hsv: n=80, development colour kappa=0.611479
+2026-11-29T09:43:38.9978595Z tuned_hsv: n=80, development colour kappa=0.638826
+2026-11-29T09:43:38.9979055Z tuned_clip: n=80, development colour kappa=0.667436
+2026-11-29T09:43:38.9979493Z $ python -m compbench.human analyse
+2026-11-29T09:43:40.6589336Z Single-annotator mode: reference = test_A.csv (annotator ['claude-ai']); inter-annotator kappa unavailable.
+2026-11-29T09:43:40.6590124Z Reference labels: 100/100
+2026-11-29T09:43:40.6590605Z skill     n   p_o   kappa [95% CI]       kappa_bin  prev   FP-rate FF-rate  IAA kappa
+2026-11-29T09:43:40.6591152Z counting  34  0.79  0.65 [0.47, 0.84]   0.71      0.56   0.00    0.00     n/a
+2026-11-29T09:43:40.6591624Z colour    33  0.67  0.46 [0.22, 0.69]   0.56      0.39   0.18    0.08     n/a
+2026-11-29T09:43:40.6592106Z spatial   33  0.58  0.29 [0.05, 0.53]   0.45      0.45   0.24    0.20     n/a
+2026-11-29T09:43:40.6592686Z H5: not supported {'counting': 0.6540697674418604, 'colour': 0.45658682634730535, 'spatial': 0.2914110429447853}
+2026-11-29T09:43:40.6593709Z ranking counting: human-corrected delta 0.04 [-0.04, 0.07] vs verifier 0.12 -> human-corrected gap not distinguishable from 0
+2026-11-29T09:43:40.6594445Z ranking colour: human-corrected delta 0.39 [0.18, 0.61] vs verifier 0.15 -> ranking agrees
+2026-11-29T09:43:40.6595124Z ranking spatial: human-corrected delta 0.19 [-0.14, 0.52] vs verifier 0.16 -> human-corrected gap not distinguishable from 0
+2026-11-29T09:43:40.6613338Z $ python -m compbench.figures
+2026-11-29T09:43:43.2353222Z fig3 skipped (image missing: [Errno 2] No such file or directory: './data/images/test/sd15/col_001_s3.png')
+2026-11-29T09:43:43.2353929Z Figures written to ./results/figures: fig4, fig5, fig6, fig7
+2026-11-29T09:43:43.2354363Z CPU reproduction elapsed seconds: 5.716
+2026-11-29T09:43:43.2354906Z Main table: results/tables/test_headline.csv; validation: results/tables/human_validation.json
+2026-11-29T09:43:43.2613275Z PASS: all four reproduced CSV tables match the committed evidence exactly.
+2026-11-29T09:43:43.2649961Z ##[group]Run python tests/test_core.py
+2026-11-29T09:43:43.2650374Z [36;1mpython tests/test_core.py[0m
+2026-11-29T09:43:43.2678566Z shell: /usr/bin/bash -e {0}
+2026-11-29T09:43:43.2678970Z env:
+2026-11-29T09:43:43.2679367Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:43.2679857Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T09:43:43.2680413Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:43.2680854Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:43.2681308Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:43:43.2681773Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T09:43:43.2682160Z ##[endgroup]
+2026-11-29T09:43:44.7384293Z ok  test_prompt_suite
+2026-11-29T09:43:44.7385181Z ok  test_canonical_key_catches_mirrored_duplicates
+2026-11-29T09:43:44.7385846Z ok  test_shuffle_map_is_derangement_within_skill
+2026-11-29T09:43:44.7386747Z ok  test_suppression
+2026-11-29T09:43:44.7387110Z ok  test_hsv_labels
+2026-11-29T09:43:44.7387441Z ok  test_rgb_to_hsv_matches_colorsys
+2026-11-29T09:43:44.7387859Z ok  test_counting_rule
+2026-11-29T09:43:44.7388187Z ok  test_colour_rule_pass_swap_leakage
+2026-11-29T09:43:44.7388574Z ok  test_spatial_rule
+2026-11-29T09:43:44.7388936Z ok  test_same_region_cannot_be_two_objects
+2026-11-29T09:43:44.7389318Z ok  test_mirror_cannot_double_pass
+2026-11-29T09:43:44.7389718Z ok  test_kappa
+2026-11-29T09:43:44.7390025Z ok  test_holm_and_bootstrap
+2026-11-29T09:43:44.7390366Z ok  test_allocate
+2026-11-29T09:43:44.7390690Z 14 tests passed
+2026-11-29T09:43:44.8415193Z Post job cleanup.
+2026-11-29T09:43:44.9695364Z Post job cleanup.
+2026-11-29T09:43:45.0593332Z [command]/usr/bin/git version
+2026-11-29T09:43:45.0634583Z git version 2.56.1
+2026-11-29T09:43:45.0666569Z Temporarily overriding HOME='/home/runner/work/_temp/a1a2062d-80df-4dd4-a1e0-4915a636ce97' before making global git config changes
+2026-11-29T09:43:45.0667957Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T09:43:45.0671883Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/compositionality-benchmark/compositionality-benchmark
+2026-11-29T09:43:45.0702631Z Removing SSH command configuration
+2026-11-29T09:43:45.0709087Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T09:43:45.0742826Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T09:43:45.0966970Z Removing HTTP extra header
+2026-11-29T09:43:45.0972575Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T09:43:45.1003581Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T09:43:45.1222445Z Removing includeIf entries pointing to credentials config files
+2026-11-29T09:43:45.1231457Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T09:43:45.1266441Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T09:43:45.1622189Z Cleaning up orphan processes

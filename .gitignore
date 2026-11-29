@@ -36,6 +36,9 @@ kaggle.json
 /.submission-work/
 /submission/
 /UCS532_P41_1024030973_1024030966.zip
+/presentation/
+/report_overleaf.zip
+/P41_Compositionality_Benchmark_Proposal (1).pdf
 
 # LaTeX build products (keep sources and the Overleaf upload bundle)
 /report/*.aux

@@ -138,8 +138,14 @@ hue-separated colours; one photographic style. Duplicates are rejected by a cano
 and the suite is frozen by SHA-256 before any image is generated.
 
 % ---------------------------------------------------------------------------------------
-\section{Verifier}
+\section{Method: Verifier}
 \label{sec:verifier}
+\paragraph{Implementation and reuse.} The project implements prompt construction, rule
+post-processing, calibration, bootstrap statistics and error analysis. Pretrained model
+inference is reused through Diffusers/Transformers: SD-1.5, SDXL, GroundingDINO, SAM
+and CLIP are not trained by this team. GenEval is the conceptual reference for grading
+rules. Repositories, checkpoints and COCO data are credited in the README.
+
 \paragraph{Detection.} GroundingDINO is queried with the object noun only (``a banana.''),
 never the attribute, so its language prior cannot decide the colour question. Boxes with
 score $\ge\tau_\text{high}$ are confident and $\tau_\text{low}\le s<\tau_\text{high}$
@@ -152,12 +158,13 @@ with $n_\text{hi}\ne n_\text{lo}$; otherwise fail.
 
 \paragraph{Colour binding.} SAM is prompted with each object's box and the mask is eroded by
 2\,px. Pixels are labelled in HSV (shadows $V<0.15$ excluded; achromatic $S<0.20$ labelled
-white or black by $V$; others by hue bin). An object passes if the requested colour's share is
+white or black by $V$; others by hue bin). In the initial HSV arm, an object passes if the requested colour's share is
 $\ge0.40$ and largest, fails if $<0.20$, and is uncertain otherwise; the image passes only if
 both objects pass, and the reason records swap or leakage. A CLIP masked-crop reader is built
 as a second arm; the reader with higher development $\kappa$ is frozen.
 On the development labels, tuned CLIP reached $\kappa=0.667$ against $0.639$ for tuned HSV
-($0.611$ for initial HSV); CLIP was frozen. These are development agreement values, not test accuracies.
+($0.611$ for initial HSV); CLIP was frozen with pass share $0.40$ and fail share $0.25$.
+These are development agreement values, not test accuracies.
 
 \paragraph{Spatial relations.} In normalised coordinates (origin top-left),
 \begin{equation}
@@ -196,7 +203,7 @@ is reported as \emph{not reliably measurable by this verifier}; thresholds were 
 re-tuned after the gate failure.
 
 % ---------------------------------------------------------------------------------------
-\section{Evaluation Protocol}
+\section{Experiments: Evaluation Protocol}
 \paragraph{Generation.} Each model runs at its native resolution (512 / 1024\,px) with the
 library-default scheduler, 50 steps, its own default guidance (7.5 / 5.0), no negative
 prompt, fp16, SDXL refiner off. SD-1.5 uses seeds $\{0,1,2,3\}$ (1,200 images). \textbf{SDXL uses
@@ -338,7 +345,7 @@ For spatial relations it is 0.19 [$-0.14$, 0.52] and for counting 0.04 [$-0.04$,
 are indistinguishable from zero. The verifier's counting gap of 0.115 is the least robust of the
 three conclusions.
 
-\paragraph{Error taxonomy.}
+\section{Failure Analysis}
 
 Where the verifier and reference agree, most fails are genuine generation failures: missing
 second objects (an umbrella, a cow or an elephant never drawn), colour swaps, and counts off
@@ -378,8 +385,9 @@ tuned during this finalisation. The reader ablation uses development data only.
 The proposed directions are retained: H1 is supported by verifier scores; H2--H4 are
 inconclusive; H5 is not supported, with spatial rather than colour agreement lowest.
 The failed counting gate remains a negative result, not a reason to rewrite a
-hypothesis. A fresh clone on this laptop can be tested here; a second physical machine
-and both authors' signatures remain checks for the team to perform.
+hypothesis. A fresh GitHub clone on a separate Ubuntu 24.04 runner reproduced all four
+result tables exactly (apart from platform line endings), with all 14 CPU tests passing.
+The public workflow and committed log record this check; both authors' signatures remain pending.
 
 \section{Limitations}
 Three hundred prompts and 100 reference labels give estimates with visible uncertainty; with 33
@@ -402,12 +410,6 @@ agrees with the reference but fails on real COCO images, and colour and spatial 
 agree only moderately ($\kappa$ 0.46 and 0.29), so H5 fails. Once grader error is accounted
 for, only the colour-binding ranking is robust. The counting and spatial gaps should be
 reported with their verifier-dependence attached, and confirmed with human labels.
-
-\paragraph{Implementation and reuse.} The project implements prompt construction, rule
-post-processing, calibration, bootstrap statistics and error analysis. Pretrained model
-inference is reused through Diffusers/Transformers: SD-1.5, SDXL, GroundingDINO, SAM
-and CLIP are not trained by this team. GenEval is the conceptual reference for grading
-rules. Repositories, checkpoints and COCO data are credited in the README.
 
 \paragraph{Reproducibility.} Code, frozen prompts, configuration hashes and generation logs:
 \url{https://github.com/Mr-Oggy-bot/compositionality-benchmark}. \texttt{bash run\_all.sh} regenerates the main table, reference analysis and ablation

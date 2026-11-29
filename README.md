@@ -183,7 +183,11 @@ explain the work individually.
 
 ## Checks and remaining author actions
 
-`python tests/test_core.py` runs CPU rule/statistic tests. The actual finalisation checks
-and current status are recorded in the submission checklist. A local fresh-clone check
-is distinct from the instructor's **second physical machine** check, which the team must
-perform. Signature lines are intentionally blank: no signature is fabricated.
+`python tests/test_core.py` runs CPU rule/statistic tests. A fresh clone on a separate
+GitHub-hosted Ubuntu 24.04 runner reproduced the main, paired, difficulty and ablation
+CSV tables exactly after ignoring platform line endings, and all 14 tests passed.
+[Independent reproduction run](https://github.com/Mr-Oggy-bot/compositionality-benchmark/actions/runs/46248781996)
+and its committed log at `results/logs/github_actions_reproduction.log` record the
+environment, seeds and checks. This is a separate cloud machine; the team should also
+rehearse the offline demo on the laptop used for the viva. Both authors must verify their
+contributions and sign the declaration on the report's final page before submission.

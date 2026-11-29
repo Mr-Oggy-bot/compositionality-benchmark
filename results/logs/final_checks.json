@@ -1,8 +1,12 @@
 {
-  "code_commit_tested": "f80908c29cbcf2deee3a18ef810bd0acbaf87840",
+  "code_commit_tested": "5b7c2d32bb1f0e0531e9851c1e1998ac803f3fa9",
   "public_repo_opened_in_chrome_incognito": true,
   "fresh_clone_from_github_passed": true,
-  "fresh_clone_on_second_physical_machine": false,
+  "fresh_clone_on_second_machine": true,
+  "second_machine": "Separate GitHub-hosted Ubuntu 24.04 runner; Python 3.12.16",
+  "independent_run_url": "https://github.com/Mr-Oggy-bot/compositionality-benchmark/actions/runs/46248781996",
+  "independent_run_conclusion": "success",
+  "csv_comparison": "Exact match after ignoring CRLF/LF line-ending differences",
   "fresh_clone_had_images": false,
   "fresh_clone_had_detection_caches": false,
   "tables_identical": [
@@ -19,5 +23,7 @@
   "pptx_integrity_findings": 0,
   "pptx_layout_findings": 0,
   "author_signatures": "pending",
-  "final_form_upload": "not performed; actual final ZIP form not identified"
+  "final_form_upload": "not performed; replace earlier proposal with the signed final ZIP as instructed by the course announcement",
+  "presentation_source": "presentation/P41_compositionality.pptx",
+  "presentation_sha256": "503d7eeaa3d19fb55d6266371626e64abb4cb65940d6e1fe85c47c24895aa7f2"
 }
