@@ -169,7 +169,7 @@ report. The prompt suite is project-generated; it is not a downloaded GenEval te
 ## Contribution statement and AI declaration
 
 Responsibilities allocated for this submission, which **both authors must verify before
-signing**: Shrey Singh handles data preparation and image-generation/experiment execution;
+submission**: Shrey Singh handles data preparation and image-generation/experiment execution;
 Manan Gangawal handles evaluation/reproducibility review and report/presentation review.
 This allocation must be corrected if it differs from completed individual work.
 
@@ -178,7 +178,7 @@ are AI labels, not human ground truth.** ChatGPT/Codex assisted the finalisation
 reproducibility code, ablation scripts, report editing, slides and packaging. Historical
 AI assistance beyond the available records has not been independently audited. The
 reference-source limitation is carried into the report's conclusions. Both authors must
-review the code, figures, citations and claims, sign the declarations, and be able to
+review the code, figures, citations and claims, confirm the declarations, and be able to
 explain the work individually.
 
 ## Checks and remaining author actions
@@ -190,4 +190,8 @@ CSV tables exactly after ignoring platform line endings, and all 14 tests passed
 and its committed log at `results/logs/github_actions_reproduction.log` record the
 environment, seeds and checks. This is a separate cloud machine; the team should also
 rehearse the offline demo on the laptop used for the viva. Both authors must verify their
-contributions and sign the declaration on the report's final page before submission.
+contributions and review the declaration on the report's final page before submission.
+The report lists both authors' names and the date, 29 November 2026, as requested.
+The updated course instruction requires two separate uploads: the original proposal PDF
+and `UCS532_P41_1024030973_1024030966.zip`. Keep the proposal alongside the final ZIP
+in the course submission; it is not included inside the ZIP.
